@@ -8,7 +8,7 @@
 
 .lens-slider .stage {
   position: fixed;
-  inset: 0;
+  inset: 0 0 0 var(--sidebar-w, 0px);
   overflow: hidden;
 }
 

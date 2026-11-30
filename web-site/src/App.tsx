@@ -1,46 +1,53 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ComponentType } from "react";
+import Blog from "./components/Blog/Blog";
+import { tutorials } from "./components/Blog/data";
 import LandingReveal from "./components/LandingReveal/LandingReveal";
 import LensSlider from "./components/LensSlider/LensSlider";
+import Sidebar from "./components/Sidebar";
 
-const pages = [
-  { path: "#/", label: "Landing", Component: LandingReveal },
-  { path: "#/lens", label: "Lens", Component: LensSlider },
-];
+// Gerçekten yazılmış animasyonlar. Yenisini yazınca buraya slug ile ekle.
+const implemented: Record<string, ComponentType> = {
+  "landing-reveal": LandingReveal,
+  "lens-slider": LensSlider,
+};
 
-function currentPath() {
-  return window.location.hash || "#/";
+function currentSlug() {
+  return window.location.hash.replace(/^#\/?/, "");
 }
 
 function App() {
-  const [path, setPath] = useState(currentPath);
+  const [slug, setSlug] = useState(currentSlug);
 
   useEffect(() => {
-    const onChange = () => setPath(currentPath());
+    const onChange = () => setSlug(currentSlug());
     window.addEventListener("hashchange", onChange);
     return () => window.removeEventListener("hashchange", onChange);
   }, []);
 
-  const page = pages.find((p) => p.path === path) ?? pages[0];
+  const tutorial = tutorials.find((t) => t.slug === slug);
+  const Impl = implemented[slug];
+
+  let content;
+  if (!tutorial) content = <Blog />;
+  else if (Impl) content = <Impl />;
+  else
+    content = (
+      <div className="grid min-h-screen place-items-center bg-[#0b0b0f] px-6 text-center text-white">
+        <div>
+          <p className="text-sm text-neutral-500">{tutorial.category}</p>
+          <h1 className="mt-2 text-4xl font-bold">{tutorial.title}</h1>
+          <p className="mt-3 text-neutral-400">{tutorial.description}</p>
+          <p className="mt-8 text-xs text-neutral-600">Coming soon</p>
+        </div>
+      </div>
+    );
 
   return (
-    <>
-      {/* key: sayfa değişince bileşen tamamen yeniden kurulur (efektler temizlenir) */}
-      <page.Component key={page.path} />
-
-      <nav className="fixed top-3 left-1/2 z-50 flex -translate-x-1/2 gap-1 rounded-full bg-black/60 p-1 text-xs text-white backdrop-blur">
-        {pages.map((p) => (
-          <a
-            key={p.path}
-            href={p.path}
-            className={`rounded-full px-3 py-1 ${
-              p.path === page.path ? "bg-white text-black" : "hover:bg-white/20"
-            }`}
-          >
-            {p.label}
-          </a>
-        ))}
-      </nav>
-    </>
+    <div className="md:pl-64">
+      <Sidebar slug={tutorial ? slug : ""} />
+      {/* key: sayfa değişince bileşen yeniden kurulur (efektler temizlenir) */}
+      <div key={slug}>{content}</div>
+    </div>
   );
 }
 

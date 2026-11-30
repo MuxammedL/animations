@@ -1,0 +1,33 @@
+export type Tutorial = {
+  slug: string;
+  title: string;
+  description: string;
+  category: string;
+  date: string;
+  isNew?: boolean;
+  hue: number; // thumbnail gradient rengi
+};
+
+export const tutorials: Tutorial[] = [
+  { slug: "landing-reveal", title: "Landing Reveal", description: "WebGL logo reveal on the landing hero.", category: "Landing Page", date: "Nov 20, 2026", isNew: true, hue: 280 },
+  { slug: "lens-slider", title: "Lens Slider", description: "A WebGL lens-distortion image slider.", category: "3D", date: "Nov 18, 2026", isNew: true, hue: 190 },
+  { slug: "mask-section-transition", title: "Mask Section Transition", description: "Sections reveal each other through a scroll-driven mask.", category: "Scroll", date: "Nov 12, 2026", isNew: true, hue: 260 },
+  { slug: "background-image-parallax", title: "Background Image Parallax", description: "A smooth parallax background built with GSAP ScrollTrigger.", category: "Scroll", date: "Nov 02, 2026", isNew: true, hue: 200 },
+  { slug: "mouse-image-distortion", title: "Mouse Image Distortion", description: "Distort an image with the cursor using Three.js shaders.", category: "Mouse", date: "Oct 21, 2026", isNew: true, hue: 330 },
+  { slug: "horizontal-scroll", title: "Horizontal Scroll", description: "Turn vertical scrolling into a horizontal gallery.", category: "Scroll", date: "Sep 30, 2026", hue: 30 },
+  { slug: "zoom-parallax", title: "Zoom Parallax", description: "Images scale at different speeds while you scroll.", category: "Scroll", date: "Sep 14, 2026", hue: 150 },
+  { slug: "magnetic-button", title: "Magnetic Button", description: "Buttons that stick to the cursor with elastic easing.", category: "Mouse", date: "Aug 28, 2026", hue: 290 },
+  { slug: "blend-mode-cursor", title: "Blend Mode Cursor", description: "A custom cursor using mix-blend-mode.", category: "Mouse", date: "Aug 10, 2026", hue: 60 },
+  { slug: "ripple-shader", title: "Ripple Shader", description: "Water ripples on an image with a fragment shader.", category: "3D", date: "Jul 22, 2026", hue: 180 },
+  { slug: "3d-glass-effect", title: "3D Glass Effect", description: "Refractive glass material with React Three Fiber.", category: "3D", date: "Jul 03, 2026", hue: 220 },
+  { slug: "curved-menu", title: "Curved Menu", description: "A full-screen menu with an SVG curved edge.", category: "Menu", date: "Jun 18, 2026", hue: 10 },
+  { slug: "awwwards-landing-page", title: "Awwwards Landing Page", description: "A landing page with layered scroll animations.", category: "Landing Page", date: "Jun 01, 2026", hue: 100 },
+  { slug: "image-pixel-loading", title: "Image Pixel Loading", description: "Images resolve from big pixels to sharp.", category: "Misc", date: "May 15, 2026", hue: 340 },
+];
+
+export const categories = ["All", "Scroll", "Mouse", "3D", "Menu", "Landing Page", "Misc"];
+
+export const groups = categories
+  .filter((c) => c !== "All")
+  .map((c) => ({ name: c, items: tutorials.filter((t) => t.category === c) }))
+  .filter((g) => g.items.length);

@@ -1,2 +1,5 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
 @import "tailwindcss";
+
+:root { --sidebar-w: 0px; }
+@media (min-width: 768px) { :root { --sidebar-w: 16rem; } }
