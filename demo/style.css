@@ -1,0 +1,162 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+p {
+  font-family: "Inter", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 550;
+  letter-spacing: -2%;
+  line-height: 1;
+}
+
+.word,
+.line {
+  will-change: transform;
+}
+
+.hero {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100svh;
+  background-color: #000;
+  color: #fff;
+  overflow: hidden;
+}
+
+.webgl {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: max-content;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  will-change: transform;
+}
+
+.logo {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.logo svg {
+  width: 100%;
+  height: 100%;
+}
+
+.navbar {
+  --progress: 0%;
+  position: relative;
+  width: 100%;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  padding: 0 0.5rem;
+  background-color: #fff;
+  color: #000;
+  clip-path: polygon(0% 0%, var(--progress) 0%, var(--progress) 100%, 0% 100%);
+  will-change: clip-path;
+  overflow: hidden;
+}
+
+.counter {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--progress) - 0.5rem);
+  transform: translate(-100%, -50%);
+}
+
+.nav-items {
+  flex: 1;
+  display: flex;
+}
+
+.nav-items:nth-child(3) {
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.nav-items:nth-child(4) {
+  justify-content: flex-end;
+}
+
+.site-copy {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  padding: 1.5rem;
+}
+
+.site-copy p {
+  text-transform: uppercase;
+}
+
+.mail,
+.info,
+.copyright {
+  display: flex;
+}
+
+.info,
+.copyright {
+  flex: 1;
+}
+
+.info {
+  flex: 8;
+  justify-content: center;
+}
+
+.info p {
+  width: 50%;
+  text-align: center;
+}
+
+.copyright {
+  justify-content: flex-end;
+}
+
+@media (max-width: 1000px) {
+  .p {
+    font-size: 0.75rem;
+  }
+
+  .site-copy {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .mail,
+  .info,
+  .copyright {
+    flex: 1;
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .info p {
+    width: 100%;
+  }
+}
