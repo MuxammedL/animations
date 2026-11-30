@@ -1,0 +1,154 @@
+
+.lens-slider {
+  background: #0b0b0c;
+  color: #f4f1ea;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.lens-slider .stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+.lens-slider .gl {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- HUD ---------- */
+
+.lens-slider .hud {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 1.75rem 2rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.lens-slider .hud-top {
+  top: 0;
+}
+
+.lens-slider .hud-bottom {
+  bottom: 0;
+}
+
+.lens-slider .brand {
+  font-weight: 700;
+}
+
+.lens-slider .focal {
+  min-width: 6.5em;
+  text-transform: none;
+}
+
+.lens-slider .track {
+  flex: 1;
+  height: 1px;
+  background: rgba(244, 241, 234, 0.25);
+}
+
+.lens-slider .track-fill {
+  display: block;
+  height: 100%;
+  background: #f4f1ea;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* ---------- Vizör halkası ---------- */
+
+.lens-slider .viewfinder {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(72vmin, 640px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  fill: none;
+  stroke: rgba(244, 241, 234, 0.55);
+  pointer-events: none;
+}
+
+.lens-slider .ring-line {
+  stroke-width: 0.6;
+  stroke-dasharray: 2 6;
+}
+
+.lens-slider .ring-ticks {
+  stroke-width: 1;
+  transform-origin: 200px 200px;
+}
+
+.lens-slider .ring-cross {
+  stroke-width: 0.8;
+}
+
+/* ---------- Başlık ---------- */
+
+.lens-slider .caption {
+  position: absolute;
+  left: 2rem;
+  bottom: 5.5rem;
+  pointer-events: none;
+  /* text-shadow .title'ın overflow: hidden'ı yüzünden kutu gibi kırpılıyordu */
+  filter: drop-shadow(0 2px 14px rgba(0, 0, 0, 0.45));
+}
+
+.lens-slider .title {
+  overflow: hidden;
+  /* İ'nin noktası ve harf tepeleri kırpılmasın */
+  padding-top: 0.14em;
+  margin-top: -0.14em;
+  font-size: clamp(2.5rem, 8vw, 7rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+.lens-slider .title span {
+  display: inline-block;
+  white-space: pre;
+}
+
+.lens-slider .meta {
+  margin-top: 0.75rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.lens-slider .notice {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+}
+
+@media (max-width: 600px) {
+  .lens-slider .hud {
+    padding: 1.25rem;
+    gap: 1rem;
+  }
+
+  .lens-slider .caption {
+    left: 1.25rem;
+    bottom: 4.5rem;
+  }
+
+  .lens-slider .hint {
+    display: none;
+  }
+}
