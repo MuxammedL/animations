@@ -10,6 +10,12 @@ export type Tutorial = {
 
 export const tutorials: Tutorial[] = [
   { slug: "landing-reveal", title: "Landing Reveal", description: "WebGL logo reveal on the landing hero.", category: "Landing Page", date: "Nov 20, 2026", isNew: true, hue: 280 },
+  { slug: "particle-logo", title: "Particle Logo", description: "A WebGL particle logo that scatters away from the cursor.", category: "Mouse", date: "Dec 01, 2026", isNew: true, hue: 20 },
+  { slug: "text-line-reveal", title: "Text Line Reveal", description: "Lines of text slide up from a mask with GSAP SplitText.", category: "Scroll", date: "Dec 01, 2026", isNew: true, hue: 240 },
+  { slug: "elastic-line", title: "Elastic Line", description: "An SVG line that bends under the cursor and springs back.", category: "Mouse", date: "Dec 01, 2026", isNew: true, hue: 160 },
+  { slug: "fill-button", title: "Fill Button", description: "A button filled by animated circles on hover.", category: "Mouse", date: "Dec 01, 2026", isNew: true, hue: 310 },
+  { slug: "follower-cursor", title: "Follower Cursor", description: "A smooth custom cursor with hover states and text.", category: "Mouse", date: "Dec 01, 2026", isNew: true, hue: 90 },
+  { slug: "scroll-letters", title: "Scroll Letters", description: "A pinned section where letters fill in step by step while the text changes.", category: "Scroll", date: "Dec 01, 2026", isNew: true, hue: 50 },
   { slug: "lens-slider", title: "Lens Slider", description: "A WebGL lens-distortion image slider.", category: "3D", date: "Nov 18, 2026", isNew: true, hue: 190 },
   { slug: "mask-section-transition", title: "Mask Section Transition", description: "Sections reveal each other through a scroll-driven mask.", category: "Scroll", date: "Nov 12, 2026", isNew: true, hue: 260 },
   { slug: "background-image-parallax", title: "Background Image Parallax", description: "A smooth parallax background built with GSAP ScrollTrigger.", category: "Scroll", date: "Nov 02, 2026", isNew: true, hue: 200 },

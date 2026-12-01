@@ -1,0 +1,5 @@
+.elastic-line { height: 1px; width: 100%; position: relative; }
+.elastic-line svg { width: 100%; height: 200px; top: -100px; position: absolute; pointer-events: none; }
+.elastic-line svg path { stroke-width: 1px; fill: none; transform-origin: left; }
+.elastic-box { width: 100%; height: 50px; top: -25px; position: relative; z-index: 1; }
+.elastic-box:hover { height: 200px; top: -100px; }
