@@ -46,7 +46,7 @@ export default function Blog() {
       <section className="blog-hero mx-auto max-w-6xl px-6 py-20">
         <h1 className="text-5xl font-bold tracking-tight sm:text-7xl">Welcome to my blog!</h1>
         <p className="mt-4 max-w-xl text-lg text-neutral-400">
-          I'm Muxammed and here I document my latest explorations.
+          Art of Code: here we document our latest explorations.
         </p>
       </section>
 

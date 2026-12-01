@@ -402,7 +402,7 @@ export default function LandingReveal() {
         <div className="logo">
           <svg
             ref={logoRef}
-            width="7768"
+            width="8650"
             height="699"
             viewBox={LOGO_VIEWBOX}
             fill="none"
@@ -448,7 +448,7 @@ export default function LandingReveal() {
         </div>
 
         <div className="copyright">
-          <p>Muxammed © 2026</p>
+          <p>Art of Code © 2026</p>
         </div>
       </div>
     </section>
