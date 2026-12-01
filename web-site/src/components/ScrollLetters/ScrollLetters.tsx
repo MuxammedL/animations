@@ -6,24 +6,43 @@ import { LOGO_PATHS } from "../LandingReveal/logoPaths";
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Logodaki harflerin x konumu (logoPaths.ts üretimiyle aynı): A, O (Of), C (Code)
+// Logodaki harflerin x konumu (logoPaths.ts üretimiyle aynı): A (Art), O (Of), C (Code)
 const STEPS = [
-  { path: 0, x: 0, title: "Strategy", text: "We start by understanding the brand, the audience and the problem worth solving." },
-  { path: 3, x: 3010, title: "Design", text: "Identity, interface and motion come together into one consistent visual language." },
-  { path: 5, x: 5130, title: "Code", text: "Everything is built with care, so it runs fast and feels alive on every screen." },
+  { path: 0, x: 0, title: "Art", text: "Every project starts with a visual idea: strong identity, thoughtful layout and motion with a purpose." },
+  { path: 3, x: 3010, title: "Of", text: "The craft that connects the two: the details, the rhythm and the care between design and engineering." },
+  { path: 5, x: 5130, title: "Code", text: "We build it for real, fast and accessible, so the idea feels alive on every screen." },
 ];
 
-function Letter({ d, x, offRef, onRef }: {
-  d: string;
-  x: number;
-  offRef?: React.Ref<SVGPathElement>;
-  onRef: React.Ref<SVGPathElement>;
-}) {
+const DEPTH_LAYERS = 9; // harfin kalınlığı: arka arkaya dizilmiş kopyalar
+const LAYER_GAP = 6; // px
+
+// Sağdan bakılıyormuş gibi döndürülmüş, kalınlığı olan harf.
+function Letter({ d, x, index }: { d: string; x: number; index: number }) {
+  const vb = `${x} 0 850 699`;
   return (
-    <svg viewBox={`${x} 0 850 699`} className="h-auto w-full" fill="none">
-      <path ref={offRef} d={d} fill="rgba(255,255,255,0.14)" />
-      <path ref={onRef} d={d} fill="#ff6e06" />
-    </svg>
+    <div style={{ perspective: "700px" }}>
+      <div
+        className="relative"
+        style={{ transformStyle: "preserve-3d", transform: "rotateY(-38deg) rotateX(6deg)" }}
+      >
+        {Array.from({ length: DEPTH_LAYERS }, (_, k) => (
+          <svg
+            key={k}
+            viewBox={vb}
+            fill="none"
+            className="absolute inset-0 h-full w-full"
+            style={{ transform: `translateZ(${-(k + 1) * LAYER_GAP}px)` }}
+          >
+            <path d={d} fill="#1b1b21" />
+            <path d={d} fill="#8a3a00" data-on={index} />
+          </svg>
+        ))}
+        <svg viewBox={vb} fill="none" className="relative h-auto w-full">
+          <path d={d} fill="rgba(255,255,255,0.14)" />
+          <path d={d} fill="#ff6e06" data-on={index} />
+        </svg>
+      </div>
+    </div>
   );
 }
 
@@ -31,7 +50,6 @@ function Letter({ d, x, offRef, onRef }: {
 export default function ScrollLetters() {
   const root = useRef<HTMLDivElement>(null);
   const pin = useRef<HTMLDivElement>(null);
-  const fills = useRef<(SVGPathElement | null)[]>([]);
   const texts = useRef<(HTMLDivElement | null)[]>([]);
 
   useLayoutEffect(() => {
@@ -43,7 +61,8 @@ export default function ScrollLetters() {
     gsap.ticker.lagSmoothing(0);
 
     const ctx = gsap.context(() => {
-      gsap.set(fills.current.slice(1), { opacity: 0 });
+      const on = (i: number) => root.current!.querySelectorAll(`[data-on="${i}"]`);
+      gsap.set([on(1), on(2)], { opacity: 0 });
       gsap.set(texts.current, { autoAlpha: 0, yPercent: 80 });
 
       // Metin değişimi: eski metin önce çıkar, sonra yenisi girer (üst üste binmez).
@@ -85,10 +104,10 @@ export default function ScrollLetters() {
             onUpdate: (self) => show(self.progress < 0.3125 ? 0 : self.progress < 0.6875 ? 1 : 2),
           },
         })
-        .to(fills.current[0], { opacity: 0, duration: 0.5 }, 1)
-        .to(fills.current[1], { opacity: 1, duration: 0.5 }, 1)
-        .to(fills.current[1], { opacity: 0, duration: 0.5 }, 2.5)
-        .to(fills.current[2], { opacity: 1, duration: 0.5 }, 2.5)
+        .to(on(0), { opacity: 0, duration: 0.5 }, 1)
+        .to(on(1), { opacity: 1, duration: 0.5 }, 1)
+        .to(on(1), { opacity: 0, duration: 0.5 }, 2.5)
+        .to(on(2), { opacity: 1, duration: 0.5 }, 2.5)
         .to({}, { duration: 0.5 }, 3.5);
     }, root);
     return () => {
@@ -105,12 +124,7 @@ export default function ScrollLetters() {
         <div className="mx-auto grid w-full max-w-5xl items-center gap-10 md:grid-cols-2">
           <div className="mx-auto flex w-full max-w-37.5 flex-col gap-5">
             {STEPS.map((s, i) => (
-              <Letter
-                key={s.path}
-                d={LOGO_PATHS[s.path]}
-                x={s.x}
-                onRef={(el) => { fills.current[i] = el; }}
-              />
+              <Letter key={s.path} d={LOGO_PATHS[s.path]} x={s.x} index={i} />
             ))}
           </div>
           <div className="relative h-56">
