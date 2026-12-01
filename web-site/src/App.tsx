@@ -1,27 +1,8 @@
-import { useEffect, useState, type ComponentType } from "react";
+import { useEffect, useState } from "react";
 import Blog from "./components/Blog/Blog";
 import { tutorials } from "./components/Blog/data";
-import LandingReveal from "./components/LandingReveal/LandingReveal";
-import LensSlider from "./components/LensSlider/LensSlider";
-import ParticleLogo from "./components/ParticleLogo/ParticleLogo";
-import TextReveal from "./components/TextReveal/TextReveal";
-import ElasticLine from "./components/ElasticLine/ElasticLine";
-import FillButton from "./components/FillButton/FillButton";
-import FollowerCursor from "./components/FollowerCursor/FollowerCursor";
-import ScrollLetters from "./components/ScrollLetters/ScrollLetters";
 import Sidebar from "./components/Sidebar";
-
-// Gerçekten yazılmış animasyonlar. Yenisini yazınca buraya slug ile ekle.
-const implemented: Record<string, ComponentType> = {
-  "landing-reveal": LandingReveal,
-  "lens-slider": LensSlider,
-  "particle-logo": ParticleLogo,
-  "text-line-reveal": TextReveal,
-  "elastic-line": ElasticLine,
-  "fill-button": FillButton,
-  "scroll-letters": ScrollLetters,
-  "follower-cursor": FollowerCursor,
-};
+import { implemented } from "./registry";
 
 function currentSlug() {
   return window.location.hash.replace(/^#\/?/, "");

@@ -1,0 +1,26 @@
+import type { ComponentType } from "react";
+import LandingReveal from "./components/LandingReveal/LandingReveal";
+import LensSlider from "./components/LensSlider/LensSlider";
+import ParticleLogo from "./components/ParticleLogo/ParticleLogo";
+import TextReveal from "./components/TextReveal/TextReveal";
+import ElasticLine from "./components/ElasticLine/ElasticLine";
+import FillButton from "./components/FillButton/FillButton";
+import ScrollLetters from "./components/ScrollLetters/ScrollLetters";
+import ScrollShapes from "./components/ScrollShapes/ScrollShapes";
+import FollowerCursor from "./components/FollowerCursor/FollowerCursor";
+
+// Gerçekten yazılmış animasyonlar. Yenisini yazınca buraya slug ile ekle.
+// Burada olmayan her animasyon sidebar ve blogda kilitli görünür.
+export const implemented: Record<string, ComponentType> = {
+  "landing-reveal": LandingReveal,
+  "lens-slider": LensSlider,
+  "particle-logo": ParticleLogo,
+  "text-line-reveal": TextReveal,
+  "elastic-line": ElasticLine,
+  "fill-button": FillButton,
+  "scroll-letters": ScrollLetters,
+  "scroll-shapes": ScrollShapes,
+  "follower-cursor": FollowerCursor,
+};
+
+export const isImplemented = (slug: string) => slug in implemented;
