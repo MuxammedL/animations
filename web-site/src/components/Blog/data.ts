@@ -17,6 +17,7 @@ export const tutorials: Tutorial[] = [
   { slug: "follower-cursor", title: "Follower Cursor", description: "A smooth custom cursor with hover states and text.", category: "Mouse", date: "Dec 01, 2026", isNew: true, hue: 90 },
   { slug: "scroll-letters", title: "Scroll Letters", description: "A pinned section where letters fill in step by step while the text changes.", category: "Scroll", date: "Dec 01, 2026", isNew: true, hue: 50 },
   { slug: "scroll-shapes", title: "Scroll Drift", description: "Rows of shapes slide sideways as you scroll, in opposite directions.", category: "Scroll", date: "Dec 01, 2026", isNew: true, hue: 330 },
+  { slug: "photo-slider", title: "Photo Slider", description: "A scroll-driven photo and video slider with thumbnails that swap to the real image.", category: "Scroll", date: "Dec 01, 2026", isNew: true, hue: 25 },
   { slug: "lens-slider", title: "Lens Slider", description: "A WebGL lens-distortion image slider.", category: "3D", date: "Nov 18, 2026", isNew: true, hue: 190 },
   { slug: "mask-section-transition", title: "Mask Section Transition", description: "Sections reveal each other through a scroll-driven mask.", category: "Scroll", date: "Nov 12, 2026", isNew: true, hue: 260 },
   { slug: "background-image-parallax", title: "Background Image Parallax", description: "A smooth parallax background built with GSAP ScrollTrigger.", category: "Scroll", date: "Nov 02, 2026", isNew: true, hue: 200 },

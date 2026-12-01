@@ -1,6 +1,5 @@
 import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
-import Lenis from "lenis";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { LOGO_PATHS } from "../LandingReveal/logoPaths";
 
@@ -53,13 +52,6 @@ export default function ScrollLetters() {
   const texts = useRef<(HTMLDivElement | null)[]>([]);
 
   useLayoutEffect(() => {
-    // Lenis smooth scroll, ScrollTrigger ile senkron
-    const lenis = new Lenis();
-    lenis.on("scroll", ScrollTrigger.update);
-    const tick = (time: number) => lenis.raf(time * 1000);
-    gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
-
     const ctx = gsap.context(() => {
       const on = (i: number) => root.current!.querySelectorAll(`[data-on="${i}"]`);
       gsap.set([on(1), on(2)], { opacity: 0 });
@@ -112,9 +104,6 @@ export default function ScrollLetters() {
     }, root);
     return () => {
       ctx.revert();
-      gsap.ticker.remove(tick);
-      gsap.ticker.lagSmoothing(500, 33);
-      lenis.destroy();
     };
   }, []);
 

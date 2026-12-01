@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import Blog from "./components/Blog/Blog";
 import { tutorials } from "./components/Blog/data";
 import Sidebar from "./components/Sidebar";
+import { lenis } from "./lenis";
 import { implemented } from "./registry";
 
 function currentSlug() {
@@ -12,7 +13,11 @@ function App() {
   const [slug, setSlug] = useState(currentSlug);
 
   useEffect(() => {
-    const onChange = () => setSlug(currentSlug());
+    const onChange = () => {
+      // Yeni sayfa en üstten başlasın (Lenis ve tarayıcı scroll'u sıfırlanır)
+      lenis.scrollTo(0, { immediate: true, force: true });
+      setSlug(currentSlug());
+    };
     window.addEventListener("hashchange", onChange);
     return () => window.removeEventListener("hashchange", onChange);
   }, []);

@@ -7,6 +7,7 @@ import ElasticLine from "./components/ElasticLine/ElasticLine";
 import FillButton from "./components/FillButton/FillButton";
 import ScrollLetters from "./components/ScrollLetters/ScrollLetters";
 import ScrollShapes from "./components/ScrollShapes/ScrollShapes";
+import PhotoSlider from "./components/PhotoSlider/PhotoSlider";
 import FollowerCursor from "./components/FollowerCursor/FollowerCursor";
 
 // Gerçekten yazılmış animasyonlar. Yenisini yazınca buraya slug ile ekle.
@@ -20,6 +21,7 @@ export const implemented: Record<string, ComponentType> = {
   "fill-button": FillButton,
   "scroll-letters": ScrollLetters,
   "scroll-shapes": ScrollShapes,
+  "photo-slider": PhotoSlider,
   "follower-cursor": FollowerCursor,
 };
 

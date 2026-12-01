@@ -22,6 +22,7 @@ export default function Sidebar({ slug }: { slug: string }) {
         {mobile ? "Close" : "Menu"}
       </button>
       <aside
+        data-lenis-prevent
         className={`fixed inset-y-0 left-0 z-50 w-64 overflow-y-auto border-r border-white/10 bg-[#0b0b0f] px-4 py-5 text-base text-neutral-300 transition-transform duration-300 ease-out md:translate-x-0 ${
           mobile ? "translate-x-0" : "-translate-x-full"
         }`}

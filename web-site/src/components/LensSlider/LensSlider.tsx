@@ -1,12 +1,10 @@
 /*
  * Lens Slider
  * Scroll ile ilerleyen, mercek hissi veren görsel slider.
- * GSAP + ScrollTrigger (scroll), Lenis (yumuşak kaydırma), saf WebGL (efekt).
+ * GSAP + ScrollTrigger (scroll), Lenis (yumuşak kaydırma, src/lenis.ts), saf WebGL (efekt).
  */
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Lenis from "lenis";
-import "lenis/dist/lenis.css";
 import { useEffect, useRef } from "react";
 import "./LensSlider.css";
 import { fragmentSource, vertexSource } from "./shaders";
@@ -237,18 +235,6 @@ export default function LensSlider() {
 
       const textures = sources.map(createTexture);
 
-      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-      let lenis: Lenis | undefined;
-      let lenisTick: ((time: number) => void) | undefined;
-
-      if (!reducedMotion) {
-        lenis = new Lenis();
-        lenis.on("scroll", ScrollTrigger.update);
-        lenisTick = (time) => lenis!.raf(time * 1000);
-        gsap.ticker.add(lenisTick);
-        gsap.ticker.lagSmoothing(0);
-      }
 
       const steps = slides.length - 1;
       ui.space.style.height = `${(steps * config.screensPerSlide + 1) * 100}vh`;
@@ -265,10 +251,8 @@ export default function LensSlider() {
         onUpdate: (self) => {
           state.progress = self.progress;
 
-          if (!reducedMotion) {
-            const speed = Math.min(Math.abs(self.getVelocity()) / 3000, 1);
-            state.energy = Math.max(state.energy, speed);
-          }
+          const speed = Math.min(Math.abs(self.getVelocity()) / 3000, 1);
+          state.energy = Math.max(state.energy, speed);
         },
         onRefresh: (self) => {
           state.progress = self.progress;
@@ -300,17 +284,8 @@ export default function LensSlider() {
 
       let lastKey = "";
 
-      const render = (_time: number, deltaTime: number) => {
-        // Lenis kapalıyken (hareketi azalt ayarı) ilerlemeyi kendimiz yumuşatırız
-        if (reducedMotion) {
-          const gap = state.progress - state.shown;
-          state.shown =
-            Math.abs(gap) < 0.0002
-              ? state.progress
-              : state.shown + gap * (1 - Math.exp(-deltaTime / 110));
-        } else {
-          state.shown = state.progress;
-        }
+      const render = () => {
+        state.shown = state.progress;
 
         const pos = state.shown * steps;
         const from = Math.min(Math.floor(pos), steps - 1);
@@ -369,8 +344,6 @@ export default function LensSlider() {
       cleanup = () => {
         window.removeEventListener("resize", resize);
         gsap.ticker.remove(render);
-        if (lenisTick) gsap.ticker.remove(lenisTick);
-        lenis?.destroy();
         scrollTrigger.kill();
         gsap.killTweensOf([ui.title.children, ui.meta]);
         textures.forEach(({ texture }) => gl!.deleteTexture(texture));
