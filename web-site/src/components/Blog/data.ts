@@ -9,6 +9,7 @@ export type Tutorial = {
 };
 
 export const tutorials: Tutorial[] = [
+  { slug: "image-trail", title: "Image Trail", description: "Stickers pop out and fly along the cursor path.", category: "Mouse", date: "Dec 02, 2026", isNew: true, hue: 45 },
   { slug: "landing-reveal", title: "Landing Reveal", description: "WebGL logo reveal on the landing hero.", category: "Landing Page", date: "Nov 20, 2026", isNew: true, hue: 280 },
   { slug: "particle-logo", title: "Particle Logo", description: "A WebGL particle logo that scatters away from the cursor.", category: "Mouse", date: "Dec 01, 2026", isNew: true, hue: 20 },
   { slug: "text-line-reveal", title: "Text Line Reveal", description: "Lines of text slide up from a mask with GSAP SplitText.", category: "Scroll", date: "Dec 01, 2026", isNew: true, hue: 240 },
