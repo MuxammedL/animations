@@ -10,6 +10,7 @@ import ScrollShapes from "./components/ScrollShapes/ScrollShapes";
 import PhotoSlider from "./components/PhotoSlider/PhotoSlider";
 import FollowerCursor from "./components/FollowerCursor/FollowerCursor";
 import ImageTrail from "./components/ImageTrail/ImageTrail";
+import DepthSlider from "./components/DepthSlider/DepthSlider";
 
 // Gerçekten yazılmış animasyonlar. Yenisini yazınca buraya slug ile ekle.
 // Burada olmayan her animasyon sidebar ve blogda kilitli görünür.
@@ -25,6 +26,7 @@ export const implemented: Record<string, ComponentType> = {
   "photo-slider": PhotoSlider,
   "follower-cursor": FollowerCursor,
   "image-trail": ImageTrail,
+  "depth-slider": DepthSlider,
 };
 
 export const isImplemented = (slug: string) => slug in implemented;

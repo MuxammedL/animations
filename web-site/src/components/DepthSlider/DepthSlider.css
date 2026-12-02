@@ -1,0 +1,67 @@
+/* Demo'daki slider stilleri, .depth-slider altına alındı */
+.depth-slider {
+  position: fixed;
+  top: 0;
+  left: var(--sidebar-w);
+  width: calc(100% - var(--sidebar-w));
+  height: 100svh;
+  background: #0a0a0a;
+  color: #fff;
+  perspective: 1400px;
+  perspective-origin: 50% 45%;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.depth-slider .stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transform-style: preserve-3d;
+}
+
+.depth-slider .slide {
+  position: absolute;
+  width: min(30vw, 300px);
+  aspect-ratio: 3 / 4;
+  border-radius: 0.85rem;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform;
+  overflow: hidden;
+}
+
+.depth-slider .slide-media {
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  will-change: transform;
+}
+
+.depth-slider .slider-bar {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  width: 100%;
+  padding: 0 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: "Figtree", sans-serif;
+  font-weight: 550;
+  pointer-events: none;
+  z-index: 10;
+}
+
+@media (max-width: 1000px) {
+  .depth-slider .slider-bar {
+    padding: 0 1.5rem;
+  }
+
+  .depth-slider .slide {
+    width: min(48vw, 280px);
+  }
+}

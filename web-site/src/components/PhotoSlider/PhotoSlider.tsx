@@ -15,7 +15,15 @@ const config = {
   entryScale: 0.25,
   entryRotation: 5,
   // Video slide'lar (indeks 0'dan başlar): 2 ve 5. Aralarında iki fotoğraf (3, 4) var.
-  // Diğer slide'lar /slider/img{i}.jpg fotoğrafını gösterir.
+  // Diğer slide'lar ortak /photos klasöründeki fotoğrafları gösterir (DepthSlider da aynılarını kullanır).
+  photos: {
+    0: "/photos/photo1.jpg",
+    1: "/photos/photo2.jpg",
+    3: "/photos/photo3.jpg",
+    4: "/photos/photo4.jpg",
+    6: "/photos/photo5.jpg",
+    7: "/photos/photo6.jpg",
+  } as Record<number, string>,
   videos: {
     2: { src: "/slider/video0.mp4", poster: "/slider/poster0.jpg" },
     5: { src: "/slider/video1.mp4", poster: "/slider/poster1.jpg" },
@@ -91,7 +99,7 @@ export default function PhotoSlider() {
 
     for (let i = 0; i < config.slideCount; i++) {
       const video = config.videos[i];
-      const poster = video?.poster ?? `/slider/img${i}.jpg`;
+      const poster = video?.poster ?? config.photos[i];
       const src = video?.src ?? poster;
       const options = { poster };
 

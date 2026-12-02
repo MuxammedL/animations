@@ -1,5 +1,14 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
 @import "tailwindcss";
 
 :root { --sidebar-w: 0px; }
 @media (min-width: 768px) { :root { --sidebar-w: 16rem; } }
+
+/* Sidebar: tarayıcının varsayılan kalın scrollbar'ı yerine ince, koyu temaya uyan bir çubuk */
+.sidebar-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 255 255 / 0.12) transparent;
+}
+.sidebar-scroll:hover {
+  scrollbar-color: rgb(255 255 255 / 0.25) transparent;
+}
