@@ -13,6 +13,7 @@ import ImageTrail from "./components/ImageTrail/ImageTrail";
 import DepthSlider from "./components/DepthSlider/DepthSlider";
 import SparkleHover from "./components/SparkleHover/SparkleHover";
 import PageTransition from "./components/PageTransition/PageTransition";
+import TextWeightHover from "./components/TextWeightHover/TextWeightHover";
 
 // Gerçekten yazılmış animasyonlar. Yenisini yazınca buraya slug ile ekle.
 // Burada olmayan her animasyon sidebar ve blogda kilitli görünür.
@@ -31,6 +32,7 @@ export const implemented: Record<string, ComponentType> = {
   "depth-slider": DepthSlider,
   "sparkle-hover": SparkleHover,
   "page-transition": PageTransition,
+  "text-weight-hover": TextWeightHover,
 };
 
 export const isImplemented = (slug: string) => slug in implemented;

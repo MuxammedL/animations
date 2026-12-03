@@ -15,13 +15,12 @@ type Page = {
   label: string;
   title: string;
   text: string;
-  image: string;
 };
 
 const pages: Page[] = [
-  { id: "home", label: "Home", title: "Studio", text: "Brand, product and motion design.", image: "/photos/photo1.jpg" },
-  { id: "works", label: "Works", title: "Works", text: "Selected projects from the last years.", image: "/photos/photo3.jpg" },
-  { id: "contact", label: "Contact", title: "Contact", text: "Tell us about your next project.", image: "/photos/photo4.jpg" },
+  { id: "home", label: "Home", title: "Studio", text: "Brand, product and motion design." },
+  { id: "works", label: "Works", title: "Works", text: "Selected projects from the last years." },
+  { id: "contact", label: "Contact", title: "Contact", text: "Tell us about your next project." },
 ];
 
 const DURATION = 1000;
@@ -70,7 +69,7 @@ export default function PageTransition() {
   return (
     <section className="page-transition">
       <div className="pt-stage">
-        <div className="pt-page" style={{ backgroundImage: `url(${page.image})` }}>
+        <div className="pt-page">
           <nav className="pt-nav">
             <span className="pt-logo">shi.</span>
             <ul>

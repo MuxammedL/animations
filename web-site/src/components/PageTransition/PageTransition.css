@@ -2,7 +2,7 @@
   position: relative;
   height: 100svh;
   background: #000; /* eski sayfa kararırken arkada görünen renk */
-  color: #f4f1ea;
+  color: #0f0f0f;
   font-family: "Figtree", "Helvetica Neue", Arial, sans-serif;
   overflow: hidden;
 }
@@ -14,64 +14,63 @@
   view-transition-name: page-transition;
 }
 
+/* beyaz sayfa, içerik tam ortada */
 .page-transition .pt-page {
   position: absolute;
   inset: 0;
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 2rem 2.5rem 3rem;
-  background-color: #111;
-  background-size: cover;
-  background-position: center;
-}
-
-/* yazılar okunsun diye görselin üstüne hafif karartma */
-.page-transition .pt-page::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to bottom, rgb(0 0 0 / 0.35), rgb(0 0 0 / 0.1) 40%, rgb(0 0 0 / 0.55));
-  pointer-events: none;
-}
-
-.page-transition .pt-nav,
-.page-transition .pt-content {
-  position: relative;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 2.5rem;
+  background-color: #fff;
 }
 
 .page-transition .pt-nav {
+  position: absolute;
+  top: 1.75rem;
+  left: 2.5rem;
+  right: 2.5rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
 
 .page-transition .pt-logo {
-  font-size: 1.5rem;
-  font-weight: 700;
+  font-size: 1.75rem;
+  font-weight: 800;
   letter-spacing: -0.02em;
 }
 
 .page-transition .pt-nav ul {
   display: flex;
-  gap: 1.75rem;
+  gap: 0.5rem;
   list-style: none;
 }
 
+/* menü net görünsün: koyu yazı, aktif sayfa dolu siyah hap */
 .page-transition .pt-nav button {
   font: inherit;
-  font-size: 0.95rem;
-  color: inherit;
-  opacity: 0.6;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #0f0f0f;
+  padding: 0.6rem 1.25rem;
   background: none;
-  border: 0;
+  border: 1.5px solid #0f0f0f;
+  border-radius: 999px;
   cursor: pointer;
-  transition: opacity 0.2s;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
 }
 
 .page-transition .pt-nav button:hover,
 .page-transition .pt-nav button.is-active {
-  opacity: 1;
+  background-color: #0f0f0f;
+  color: #fff;
+}
+
+.page-transition .pt-content {
+  text-align: center;
 }
 
 .page-transition .pt-content h1 {
