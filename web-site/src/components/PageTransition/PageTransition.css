@@ -1,0 +1,109 @@
+.page-transition {
+  position: relative;
+  height: 100svh;
+  background: #000; /* eski sayfa kararırken arkada görünen renk */
+  color: #f4f1ea;
+  font-family: "Figtree", "Helvetica Neue", Arial, sans-serif;
+  overflow: hidden;
+}
+
+/* Geçişte ekran görüntüsü alınan alan; sidebar bunun dışında kalır */
+.page-transition .pt-stage {
+  position: absolute;
+  inset: 0;
+  view-transition-name: page-transition;
+}
+
+.page-transition .pt-page {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2rem 2.5rem 3rem;
+  background-color: #111;
+  background-size: cover;
+  background-position: center;
+}
+
+/* yazılar okunsun diye görselin üstüne hafif karartma */
+.page-transition .pt-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgb(0 0 0 / 0.35), rgb(0 0 0 / 0.1) 40%, rgb(0 0 0 / 0.55));
+  pointer-events: none;
+}
+
+.page-transition .pt-nav,
+.page-transition .pt-content {
+  position: relative;
+}
+
+.page-transition .pt-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.page-transition .pt-logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.page-transition .pt-nav ul {
+  display: flex;
+  gap: 1.75rem;
+  list-style: none;
+}
+
+.page-transition .pt-nav button {
+  font: inherit;
+  font-size: 0.95rem;
+  color: inherit;
+  opacity: 0.6;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.page-transition .pt-nav button:hover,
+.page-transition .pt-nav button.is-active {
+  opacity: 1;
+}
+
+.page-transition .pt-content h1 {
+  font-size: clamp(4rem, 13vw, 11rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+
+.page-transition .pt-content p {
+  margin-top: 1rem;
+  font-size: 1.1rem;
+  opacity: 0.8;
+}
+
+/* shi-studio globals.css'teki ayarlar, root yerine demo alanı için */
+::view-transition-group(page-transition) {
+  z-index: auto !important;
+}
+
+::view-transition-image-pair(page-transition) {
+  isolation: isolate;
+  will-change: transform, opacity, scale;
+  z-index: 1;
+}
+
+::view-transition-new(page-transition) {
+  z-index: 2;
+  animation: none !important;
+}
+
+::view-transition-old(page-transition) {
+  z-index: 1;
+  animation: none !important;
+}
