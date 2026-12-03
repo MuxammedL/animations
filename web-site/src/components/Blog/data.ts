@@ -9,6 +9,7 @@ export type Tutorial = {
 };
 
 export const tutorials: Tutorial[] = [
+  { slug: "sparkle-hover", title: "Sparkle Hover", description: "The image breaks into tiles under the cursor and a 4-point star opens between them.", category: "Mouse", date: "Dec 03, 2026", isNew: true, hue: 100 },
   { slug: "depth-slider", title: "Depth Slider", description: "An endless 3D slider where cards fly up and away as you scroll.", category: "3D", date: "Dec 02, 2026", isNew: true, hue: 130 },
   { slug: "image-trail", title: "Image Trail", description: "Stickers pop out and fly along the cursor path.", category: "Mouse", date: "Dec 02, 2026", isNew: true, hue: 45 },
   { slug: "landing-reveal", title: "Landing Reveal", description: "WebGL logo reveal on the landing hero.", category: "Landing Page", date: "Nov 20, 2026", isNew: true, hue: 280 },

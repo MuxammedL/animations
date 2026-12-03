@@ -1,0 +1,39 @@
+.sparkle-hover {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  background-color: #0f0f0f;
+  overflow: hidden;
+}
+
+.sparkle-hover .img {
+  position: relative;
+  width: 65%;
+  max-width: 350px;
+  aspect-ratio: 5/7;
+}
+
+.sparkle-hover .img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sparkle-hover .img canvas {
+  position: absolute;
+  pointer-events: none;
+}
+
+.sparkle-hover .img.webgl img {
+  opacity: 0;
+}
+
+/* hover'da hücreler arasında açılan çatlaklardan beyaz görünsün */
+.sparkle-hover .img.webgl {
+  background-color: #fff;
+}
