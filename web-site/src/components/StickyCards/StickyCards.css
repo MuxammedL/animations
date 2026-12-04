@@ -105,3 +105,64 @@
     height: 50%;
   }
 }
+
+/* Tam ekran kart modunu açıp kapatan anahtar */
+.sticky-cards .sc-toggle {
+  position: fixed;
+  top: 1.25rem;
+  right: 1.25rem;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0.9rem 0.5rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(17, 17, 17, 0.85);
+  border: 1px solid rgba(238, 233, 229, 0.2);
+  color: var(--base-100);
+  font-size: 0.9rem;
+  cursor: pointer;
+  user-select: none;
+  backdrop-filter: blur(8px);
+}
+
+.sticky-cards .sc-toggle input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sticky-cards .sc-switch {
+  position: relative;
+  width: 2.25rem;
+  height: 1.25rem;
+  border-radius: 999px;
+  background: rgba(238, 233, 229, 0.25);
+  transition: background-color 0.2s;
+}
+
+.sticky-cards .sc-switch::after {
+  content: "";
+  position: absolute;
+  top: 0.15rem;
+  left: 0.15rem;
+  width: 0.95rem;
+  height: 0.95rem;
+  border-radius: 50%;
+  background: var(--base-100);
+  transition: transform 0.2s;
+}
+
+.sticky-cards .sc-toggle input:checked + .sc-switch {
+  background: var(--base-200);
+}
+
+.sticky-cards .sc-toggle input:checked + .sc-switch::after {
+  transform: translateX(1rem);
+  background: var(--base-700);
+}
+
+.sticky-cards .sc-toggle input:focus-visible + .sc-switch {
+  outline: 2px solid var(--base-200);
+  outline-offset: 2px;
+}
