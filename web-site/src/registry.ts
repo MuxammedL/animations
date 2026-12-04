@@ -16,6 +16,7 @@ import PageTransition from "./components/PageTransition/PageTransition";
 import TextWeightHover from "./components/TextWeightHover/TextWeightHover";
 import StickyCards from "./components/StickyCards/StickyCards";
 import PaperReveal from "./components/PaperReveal/PaperReveal";
+import ArcCards from "./components/ArcCards/ArcCards";
 
 // Gerçekten yazılmış animasyonlar. Yenisini yazınca buraya slug ile ekle.
 // Burada olmayan her animasyon sidebar ve blogda kilitli görünür.
@@ -37,6 +38,7 @@ export const implemented: Record<string, ComponentType> = {
   "text-weight-hover": TextWeightHover,
   "sticky-cards": StickyCards,
   "paper-reveal": PaperReveal,
+  "arc-cards": ArcCards,
 };
 
 export const isImplemented = (slug: string) => slug in implemented;

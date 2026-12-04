@@ -9,6 +9,7 @@ export type Tutorial = {
 };
 
 export const tutorials: Tutorial[] = [
+  { slug: "arc-cards", title: "Arc Cards", description: "Image cards roll along a big arc as you scroll, and the first one grows to fill the screen.", category: "Scroll", date: "Dec 04, 2026", isNew: true, hue: 200 },
   { slug: "paper-reveal", title: "Paper Reveal", description: "A folded letter in three.js that opens toward you in two steps as you scroll, with GLSL creases and grain.", category: "3D", date: "Dec 04, 2026", isNew: true, hue: 35 },
   { slug: "sticky-cards", title: "Sticky Cards", description: "A pinned section where cards swing in from the sides and stack into a deck as you scroll.", category: "Scroll", date: "Dec 04, 2026", isNew: true, hue: 75 },
   { slug: "text-weight-hover", title: "Text Weight Hover", description: "Letters near the cursor swap weight: bold ones go thin, thin ones go bold.", category: "Mouse", date: "Dec 03, 2026", isNew: true, hue: 0 },
