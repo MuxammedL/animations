@@ -1,0 +1,107 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap");
+
+.sticky-cards {
+  --base-100: #eee9e5;
+  --base-200: #c5ee5a;
+  --base-300: #ff5490;
+  --base-400: #7e6dff;
+  --base-500: #f08bff;
+  --base-600: #ec71bf;
+  --base-700: #111111;
+
+  font-family: "Bricolage Grotesque", sans-serif;
+  background-color: var(--base-700);
+  color: var(--base-100);
+}
+
+.sticky-cards h1,
+.sticky-cards h3 {
+  font-weight: 500;
+  letter-spacing: -2%;
+  line-height: 1;
+}
+
+.sticky-cards h1 {
+  font-size: clamp(3rem, 5vw, 7rem);
+}
+
+.sticky-cards h3 {
+  font-size: clamp(1.5rem, 3vw, 4.5rem);
+}
+
+.sticky-cards section {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  padding: 2rem;
+  overflow: hidden;
+}
+
+.sticky-cards .intro,
+.sticky-cards .outro {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.sticky-cards .spotlight {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.sticky-cards .spotlight-cards {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  perspective: 1200px;
+}
+
+.sticky-cards .spotlight-cards .card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 70%;
+  aspect-ratio: 16 / 8;
+  padding: 2rem;
+  border-radius: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  will-change: transform;
+  overflow: hidden;
+}
+
+.sticky-cards .card#card-1 {
+  background-color: var(--base-200);
+  color: var(--base-700);
+}
+
+.sticky-cards .card#card-2 {
+  background-color: var(--base-300);
+  color: var(--base-100);
+}
+
+.sticky-cards .card#card-3 {
+  background-color: var(--base-400);
+  color: var(--base-100);
+}
+
+.sticky-cards .card#card-4 {
+  background-color: var(--base-500);
+  color: var(--base-700);
+}
+
+.sticky-cards .card#card-5 {
+  background-color: var(--base-100);
+  color: var(--base-700);
+}
+
+@media (max-width: 1000px) {
+  .sticky-cards .spotlight-cards .card {
+    width: 90%;
+    height: 50%;
+  }
+}

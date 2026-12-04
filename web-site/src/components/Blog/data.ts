@@ -9,6 +9,7 @@ export type Tutorial = {
 };
 
 export const tutorials: Tutorial[] = [
+  { slug: "sticky-cards", title: "Sticky Cards", description: "A pinned section where cards swing in from the sides and stack into a deck as you scroll.", category: "Scroll", date: "Dec 04, 2026", isNew: true, hue: 75 },
   { slug: "text-weight-hover", title: "Text Weight Hover", description: "Letters near the cursor swap weight: bold ones go thin, thin ones go bold.", category: "Mouse", date: "Dec 03, 2026", isNew: true, hue: 0 },
   { slug: "page-transition", title: "Page Transition", description: "The old page shrinks away while the new one slides up over it, with the View Transitions API.", category: "Misc", date: "Dec 03, 2026", isNew: true, hue: 40 },
   { slug: "sparkle-hover", title: "Sparkle Hover", description: "The image breaks into tiles under the cursor and a 4-point star opens between them.", category: "Mouse", date: "Dec 03, 2026", isNew: true, hue: 100 },
