@@ -1,0 +1,61 @@
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap");
+
+.paper-reveal {
+  font-family: "Instrument Serif", sans-serif;
+}
+
+.paper-reveal h1 {
+  font-size: clamp(2rem, 3vw, 4rem);
+  font-weight: 500;
+}
+
+.paper-reveal h3 {
+  font-size: clamp(1.5rem, 2vw, 2.5rem);
+  font-weight: 500;
+}
+
+.paper-reveal section {
+  position: relative;
+  width: 100%;
+  padding: 2rem;
+  background-color: #141414;
+  color: #fff;
+  overflow: hidden;
+}
+
+.paper-reveal .intro,
+.paper-reveal .outro {
+  height: 100svh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.paper-reveal .spotlight {
+  padding: 20rem 2rem;
+}
+
+.paper-reveal .letter {
+  width: 50%;
+  max-width: 1200px;
+  background-color: #fff;
+  color: #000;
+  padding: 10rem 4rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.paper-reveal .letter-canvas {
+  display: block;
+  margin: 0 auto;
+}
+
+@media (max-width: 1000px) {
+  .paper-reveal .letter {
+    width: 100%;
+    padding: 10rem 2rem;
+  }
+}
