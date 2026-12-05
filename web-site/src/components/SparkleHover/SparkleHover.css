@@ -6,7 +6,7 @@
   justify-content: center;
   align-items: center;
   gap: 2rem;
-  background-color: #0f0f0f;
+  background-color: #f4f3eb; /* sitedeki hero zemini (--cream); hücre boşluklarında görünür */
   overflow: hidden;
 }
 
@@ -14,7 +14,7 @@
   position: relative;
   width: 65%;
   max-width: 350px;
-  aspect-ratio: 5/7;
+  aspect-ratio: 17/20; /* sitedeki hero kartı (~193×228) -> 19×22 hücre */
 }
 
 .sparkle-hover .img img {
@@ -31,9 +31,4 @@
 
 .sparkle-hover .img.webgl img {
   opacity: 0;
-}
-
-/* hover'da hücreler arasında açılan çatlaklardan beyaz görünsün */
-.sparkle-hover .img.webgl {
-  background-color: #fff;
 }
