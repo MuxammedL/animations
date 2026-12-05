@@ -1,0 +1,46 @@
+.persp-text {
+  display: block;
+  height: 100%;
+  width: 100%;
+}
+
+.persp-text__inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  width: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.45s cubic-bezier(0.4, 0, 0.1, 1);
+}
+
+.persp-text__inner > span {
+  text-transform: uppercase;
+  transition: all 0.45s cubic-bezier(0.4, 0, 0.1, 1);
+}
+
+/* ikinci satır: alt kenarından -90° katlanmış, görünmez */
+.persp-text__inner > span:nth-child(2) {
+  position: absolute;
+  transform-origin: bottom center;
+  transform: rotateX(-90deg) translateY(50%);
+  opacity: 0;
+}
+
+:hover > .persp-text .persp-text__inner,
+.persp-text:hover .persp-text__inner {
+  transform: rotateX(90deg);
+}
+
+:hover > .persp-text .persp-text__inner > span:first-child,
+.persp-text:hover .persp-text__inner > span:first-child {
+  transform: translateY(-100%);
+  opacity: 0;
+}
+
+:hover > .persp-text .persp-text__inner > span:nth-child(2),
+.persp-text:hover .persp-text__inner > span:nth-child(2) {
+  opacity: 1;
+}

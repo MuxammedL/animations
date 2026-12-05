@@ -1,0 +1,103 @@
+.circle-pets {
+  background: #f4f3eb;
+  color: #182220;
+  font-family: "Phudu", "Inter", sans-serif;
+}
+
+.circle-pets__section {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5rem;
+  min-height: 100svh;
+  padding: 4rem 2rem;
+  overflow: clip;
+  cursor: none;
+}
+
+.circle-pets__section h2 {
+  margin: 0;
+  font-weight: 700;
+  font-size: clamp(3rem, 7vw, 7rem);
+  line-height: 0.84;
+  letter-spacing: -0.04em;
+  text-align: center;
+  text-transform: uppercase;
+  color: #236c3c;
+}
+
+.circle-pets__section > p {
+  margin: 0;
+  font-family: "Inter", sans-serif;
+  font-size: 0.95rem;
+  opacity: 0.7;
+}
+
+.circle-pets__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2vw;
+}
+
+.circle-pets__circle {
+  position: relative;
+  width: clamp(12rem, 24vw, 22rem);
+  aspect-ratio: 1;
+  margin: 0;
+}
+
+.circle-pets__circle > * {
+  position: absolute;
+}
+
+.circle-pets__ring {
+  inset: 0;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, rgb(24 34 32 / 0.28) 0 0.4deg, transparent 0.4deg 3deg) content-box, #e6e3d3;
+  -webkit-mask: radial-gradient(circle, transparent 66%, #000 66.5%);
+  mask: radial-gradient(circle, transparent 66%, #000 66.5%);
+}
+
+.circle-pets__core {
+  inset: 15.38%;
+  width: 69.23%;
+  height: 69.23%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* three.js canvas: aktif çekirdeğin üstüne JS ile yerleşir */
+.circle-pets__gl {
+  position: absolute;
+  z-index: 2;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.circle-pets__circle figcaption {
+  left: 50%;
+  bottom: -1.75rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  translate: -50% 0;
+}
+
+.circle-pets__dot {
+  position: absolute;
+  left: -9px;
+  top: -9px;
+  z-index: 5;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid #182220;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.4);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}

@@ -50,6 +50,7 @@ function Card({ t }: { t: Tutorial }) {
       <div className="mt-3 flex items-center gap-2 text-xs text-neutral-400">
         <span>{t.date}</span>
         <span className="rounded bg-white/10 px-1.5 py-0.5 text-neutral-200">{t.category}</span>
+        {t.source && <span className="truncate">Ref: {t.source.name}</span>}
       </div>
       <h3 className={`mt-1 text-lg font-semibold ${ready ? "text-white" : "text-neutral-500"}`}>{t.title}</h3>
       <p className="mt-1 text-sm text-neutral-400">{t.description}</p>

@@ -1,0 +1,41 @@
+.glass-bubbles {
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+  background: #09050c;
+  color: #f0f4f1;
+  font-family: "Inter", sans-serif;
+}
+
+.glass-bubbles__canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.glass-bubbles__gl {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.glass-bubbles__content {
+  position: absolute;
+  left: clamp(1.5rem, 5vw, 5rem);
+  bottom: clamp(2rem, 8vh, 6rem);
+  pointer-events: none;
+}
+
+.glass-bubbles__content h1 {
+  margin: 0;
+  font-weight: 600;
+  font-size: clamp(3rem, 8vw, 7.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+.glass-bubbles__content p {
+  margin: 1rem 0 0;
+  font-size: 0.9rem;
+  opacity: 0.6;
+}

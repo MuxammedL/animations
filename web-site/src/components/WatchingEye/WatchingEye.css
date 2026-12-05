@@ -1,0 +1,66 @@
+.watching-eye {
+  background: #f4f3eb;
+  color: #182220;
+  font-family: "Phudu", "Inter", sans-serif;
+}
+
+.watching-eye__space {
+  display: grid;
+  place-items: center;
+  height: 90svh;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+.watching-eye__stage {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  min-height: 100svh;
+  padding: 0 1.5rem;
+  background: #102a19;
+  color: #c4ff6b;
+  text-align: center;
+}
+
+.watching-eye__stage h2 {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.25em;
+  font-weight: 600;
+  font-size: clamp(3rem, 9vw, 9rem);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+/* turuncu kapsül, göz içinde */
+.watching-eye__pill {
+  display: inline-grid;
+  place-items: center;
+  width: 1.9em;
+  height: 0.95em;
+  border-radius: 99px;
+  background: #ff7a2f;
+}
+
+.watching-eye__box {
+  position: relative;
+  width: 70%;
+  aspect-ratio: 70 / 42;
+}
+
+.watching-eye__stage p {
+  max-width: 34ch;
+  margin: 0;
+  color: #f4f3eb;
+  font-family: "Inter", sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  opacity: 0.75;
+}

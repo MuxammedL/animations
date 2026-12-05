@@ -1,0 +1,129 @@
+.card-loader {
+  --page: #f0f4f1;
+  --ink: #020002;
+
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+  background: #09050c;
+  font-family: "Inter", sans-serif;
+}
+
+.card-loader__bg {
+  position: absolute;
+  inset: 0;
+}
+
+/* Sayfa ve yükleyici: ikisi de tam ekran katman, geçişte karta dönüşür */
+.card-loader__page,
+.card-loader__loader {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  outline: 2px solid rgb(240 244 241 / 0);
+  will-change: transform;
+}
+
+.card-loader__page {
+  z-index: 1;
+  background: var(--page);
+}
+
+.card-loader__page img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-loader__page-text {
+  position: absolute;
+  left: 3vw;
+  bottom: 3vw;
+  color: #fff;
+  text-shadow: 0 0.2rem 1.5rem rgb(0 0 0 / 0.25);
+}
+
+.card-loader__page-text p {
+  margin: 0 0 0.5rem;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+}
+
+.card-loader__page-text h1 {
+  margin: 0;
+  font-weight: 400;
+  font-size: clamp(3rem, 8vw, 8rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+
+.card-loader__header {
+  position: absolute;
+  top: 2vw;
+  left: 3vw;
+  right: 3vw;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #fff;
+  font-size: clamp(1rem, 1.6vw, 1.5rem);
+}
+
+.card-loader__header > div {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.card-loader__header button {
+  height: 2.4rem;
+  padding: 0 1.1rem;
+  border-radius: 99px;
+  background: var(--page);
+  color: #1a1a1a;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.card-loader__header button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* Yükleyici */
+.card-loader__loader {
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  background: var(--page);
+  color: var(--ink);
+}
+
+/* her satır kendi maskesinde: yazı yukarı / aşağı kayınca kaybolur */
+.card-loader__line {
+  grid-area: 1 / 1;
+  overflow: hidden;
+  font-size: clamp(1.8rem, 3.8vw, 4rem);
+  line-height: 1.3;
+  font-weight: 450;
+  letter-spacing: -0.02em;
+}
+
+.card-loader__line span,
+.card-loader__count span {
+  display: block;
+}
+
+.card-loader__count {
+  position: absolute;
+  right: 3vw;
+  bottom: 2svh;
+  overflow: hidden;
+  font-size: clamp(3rem, 6.5vw, 7rem);
+  line-height: 1.1;
+  font-weight: 450;
+}

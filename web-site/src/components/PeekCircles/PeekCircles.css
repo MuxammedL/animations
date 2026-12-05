@@ -1,0 +1,126 @@
+.peek-circles {
+  background: #f4f3eb;
+  color: #182220;
+  font-family: "Phudu", "Inter", sans-serif;
+}
+
+.peek-circles__section {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5rem;
+  min-height: 100svh;
+  padding: 4rem 2rem;
+  overflow: clip;
+  cursor: none;
+}
+
+.peek-circles__section h2 {
+  margin: 0;
+  font-weight: 700;
+  font-size: clamp(3rem, 7vw, 7rem);
+  line-height: 0.84;
+  letter-spacing: -0.04em;
+  text-align: center;
+  text-transform: uppercase;
+  color: #236c3c;
+}
+
+.peek-circles__section > p {
+  max-width: 40ch;
+  margin: 0;
+  font-family: "Inter", sans-serif;
+  font-size: 0.95rem;
+  text-align: center;
+  opacity: 0.7;
+}
+
+.peek-circles__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2vw;
+}
+
+/* daire: dış halka 468, çizgili halka 452, çekirdek 324 (tasarım oranları) */
+.peek-circles__circle {
+  position: relative;
+  width: clamp(12rem, 24vw, 22rem);
+  aspect-ratio: 1;
+  margin: 0;
+}
+
+.peek-circles__circle > * {
+  position: absolute;
+}
+
+.peek-circles__ring {
+  inset: 0;
+  fill: #e6e3d3;
+  stroke: none;
+}
+
+.peek-circles__tex {
+  inset: 1.71%;
+  stroke: #182220;
+  stroke-width: 0.35;
+  opacity: 0.35;
+}
+
+.peek-circles__core {
+  inset: 15.38%;
+  width: 69.23%;
+  height: 69.23%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.peek-circles__peek {
+  display: none;
+}
+
+.peek-circles__circle canvas {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.peek-circles__circle figcaption {
+  left: 50%;
+  bottom: -1.75rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  translate: -50% 0;
+}
+
+/* cam damla: baş + küçülüp solan kuyruk, ince parlak kenar ve iç gölge */
+.peek-circles__blob {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.peek-circles__blob i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 28%, rgb(255 255 255 / 0.85) 0 7%, transparent 14%),
+    radial-gradient(circle at 50% 50%, transparent 62%, rgb(150 190 255 / 0.35) 78%, rgb(255 255 255 / 0.7) 92%, rgb(24 34 32 / 0.5) 100%);
+  will-change: transform;
+}
+.peek-circles__blob i:first-child {
+  z-index: 1;
+}
+
+.peek-circles__blob i:not(:first-child) {
+  opacity: 0.45;
+}

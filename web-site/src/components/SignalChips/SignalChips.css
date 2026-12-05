@@ -1,0 +1,98 @@
+.signal-chips {
+  background: #102a19;
+  color: #f4f3eb;
+  font-family: "Phudu", "Inter", sans-serif;
+}
+
+.signal-chips__space {
+  display: grid;
+  place-items: center;
+  height: 60svh;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+.signal-chips__stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  min-height: 100svh;
+  justify-content: center;
+  padding: 0 1.5rem;
+  text-align: center;
+}
+
+.signal-chips__stage h2 {
+  margin: 0;
+  font-weight: 600;
+  font-size: clamp(2.6rem, 7.5vw, 7.5rem);
+  line-height: 1.15;
+  text-transform: uppercase;
+  color: #c4ff6b;
+}
+
+/* Yuvarlak çerçeveler: --u = tasarım birimi (yükseklik 74u) */
+.signal-chips__chip {
+  --u: calc(0.95em / 74);
+
+  position: relative;
+  display: inline-block;
+  height: calc(74 * var(--u));
+  margin: 0 0.15em;
+  vertical-align: -0.12em;
+  border-radius: 99px;
+  color: #f4f3eb;
+}
+
+.signal-chips__chip--yellow {
+  width: calc(302 * var(--u));
+  border: calc(10 * var(--u)) solid #fab700;
+}
+
+.signal-chips__chip--green {
+  width: calc(208 * var(--u));
+  border: calc(10 * var(--u)) solid #68f12b;
+}
+
+.signal-chips__icon {
+  position: absolute;
+  left: calc(2 * var(--u));
+  top: 0;
+  width: calc(100% - 4 * var(--u));
+  height: 100%;
+  overflow: visible;
+}
+
+.signal-chips__stage > p {
+  max-width: 40ch;
+  margin: 0;
+  font-family: "Inter", sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  opacity: 0.75;
+}
+
+.signal-chips__presets {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.signal-chips__presets button {
+  padding: 0.5rem 0.9rem;
+  border: 1px solid rgb(244 243 235 / 0.3);
+  border-radius: 99px;
+  color: inherit;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.signal-chips__presets button.is-active {
+  border-color: #68f12b;
+  background: #68f12b;
+  color: #102a19;
+}

@@ -1,0 +1,208 @@
+/* --u = 1 tasarım pikseli (1920 genişlikte); --h = sahne yüksekliği (çubuğun ortadan kayması için) */
+.dock-loader {
+  --u: calc(clamp(900px, 100cqw, 1920px) / 1920);
+  --h: 100svh;
+  --bar: calc(80 * var(--u));
+  --fs: max(11px, calc(20 * var(--u)));
+  --l1: calc(var(--fs) * 0.9);
+  --l2: calc(var(--fs) * 1.8);
+  --fg: calc(6 * var(--u));
+
+  position: relative;
+  height: var(--h);
+  overflow: clip;
+  background: #f4f3eb;
+  container-type: inline-size;
+  font-family: "Phudu", "Inter", sans-serif;
+}
+
+.dock-loader__page {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  gap: 2rem;
+  height: 100%;
+  padding: calc(var(--bar) + 2rem) 1.5rem 4.5rem;
+}
+
+.dock-loader__page h1 {
+  margin: 0;
+  font-weight: 700;
+  font-size: clamp(4rem, 10vw, 10rem);
+  line-height: 0.84;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: #245535;
+}
+
+.dock-loader__page img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  border-radius: 0.5rem;
+}
+
+.dock-loader__backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: #182220;
+  image-rendering: pixelated;
+}
+
+/* çubuk: 4 hücre (492 | 468 | 468 | 492) + menü butonu */
+.dock-loader__bar {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  display: flex;
+  height: var(--bar);
+  color: #f5f0e3;
+  font-size: var(--fs);
+}
+
+.dock-loader__cell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  margin-left: -1px;
+}
+
+.dock-loader__cell--brand { width: 25.625%; justify-content: space-between; padding: 0 calc(24 * var(--u)); }
+.dock-loader__cell--track { width: 24.375%; }
+.dock-loader__cell--nav { width: 24.375%; padding-left: calc(32 * var(--u)); }
+.dock-loader__cell--nav2 { width: 25.625%; padding-left: calc(40 * var(--u)); }
+
+.dock-loader__brand {
+  display: flex;
+  align-items: center;
+  gap: calc(11 * var(--u));
+}
+
+/* jenerik logo: iki yarım daire */
+.dock-loader__logo {
+  width: calc(46 * var(--u));
+  height: calc(32 * var(--u));
+  background: radial-gradient(circle at 30% 50%, currentColor 48%, transparent 50%), radial-gradient(circle at 75% 50%, currentColor 30%, transparent 32%);
+}
+
+.dock-loader__t {
+  display: block;
+  font-weight: 700;
+  line-height: 0.9;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.dock-loader__line {
+  display: block;
+}
+
+.dock-loader__navlink {
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--u));
+}
+
+/* dönen etiket: iki yüz üst üste, kutu bir yüz yüksekliğinde */
+.dock-loader__flip {
+  display: block;
+  height: var(--fh);
+  overflow: hidden;
+}
+
+.dock-loader__flip--2 {
+  text-align: right;
+}
+
+.dock-loader__flip-in {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fg);
+}
+
+.dock-loader__face {
+  height: var(--fh);
+}
+
+/* kelime + süpürme bloğu */
+.dock-loader__w {
+  position: relative;
+  display: inline-block;
+}
+
+.dock-loader__wb {
+  position: absolute;
+  inset: -0.08em -0.06em;
+  background: #68f12b;
+  transform: scaleX(0);
+}
+
+.dock-loader__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0;
+  background: #68f12b;
+}
+
+.dock-loader__menu {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  grid-template-columns: repeat(3, calc(6 * var(--u)));
+  place-content: center;
+  gap: calc(8 * var(--u));
+  width: var(--bar);
+  height: 100%;
+  background: #68f12b;
+}
+
+.dock-loader__menu i {
+  height: calc(6 * var(--u));
+  border-radius: 50%;
+  background: #0f1513;
+}
+
+
+.dock-loader__ui {
+  position: absolute;
+  left: 50%;
+  bottom: 1.25rem;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: min(32rem, 90%);
+  padding: 0.4rem 0.9rem 0.4rem 0.4rem;
+  border-radius: 99px;
+  background: rgb(0 0 0 / 0.6);
+  color: #f4f3eb;
+  font-size: 0.75rem;
+  backdrop-filter: blur(8px);
+  translate: -50% 0;
+}
+
+.dock-loader__ui button {
+  min-width: 4.5rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 99px;
+  background: #f4f3eb;
+  color: #182220;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.dock-loader__ui input {
+  flex: 1;
+  accent-color: #68f12b;
+}
+
+.dock-loader__ui span {
+  min-width: 3rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}

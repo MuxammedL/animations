@@ -1,0 +1,72 @@
+.mosaic-field {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-height: 100svh;
+  padding: 1.5rem;
+  background: #f4f3eb;
+  color: #182220;
+  font-family: "Phudu", "Inter", sans-serif;
+}
+
+.mosaic-field__stage {
+  position: relative;
+  flex: 1;
+  min-height: 70svh;
+  overflow: hidden;
+  border-radius: 0.6rem;
+  background: #0f6b2a;
+}
+
+.mosaic-field__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.mosaic-field__copy {
+  position: absolute;
+  left: 2rem;
+  bottom: 2rem;
+  pointer-events: none;
+  color: #e9ffd1;
+  text-shadow: 0 2px 24px rgb(0 0 0 / 0.45);
+}
+
+.mosaic-field__copy h1 {
+  margin: 0 0 1rem;
+  font-weight: 700;
+  font-size: clamp(3.5rem, 9vw, 9rem);
+  line-height: 0.82;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+.mosaic-field__copy p {
+  margin: 0;
+  font-family: "Inter", sans-serif;
+  font-size: 0.95rem;
+}
+
+.mosaic-field__ui {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.mosaic-field__ui button {
+  padding: 0.5rem 0.9rem;
+  border: 1px solid rgb(24 34 32 / 0.25);
+  border-radius: 99px;
+  color: inherit;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.mosaic-field__ui button.is-active {
+  border-color: #0f6b2a;
+  background: #0f6b2a;
+  color: #e9ffd1;
+}

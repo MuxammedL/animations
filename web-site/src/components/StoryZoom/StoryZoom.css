@@ -1,0 +1,106 @@
+.story-zoom {
+  background: #f4f3eb;
+  color: #182220;
+  font-family: "Phudu", "Inter", sans-serif;
+}
+
+.story-zoom__space {
+  display: grid;
+  place-items: center;
+  height: 70svh;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+/* Bölüm yüksekliği = çerçeve + yapışma mesafesi (JS --story-pin yazar) */
+.story-zoom__section {
+  --frame: 84svh;
+
+  position: relative;
+
+  display: grid;
+  grid-template-columns: minmax(16rem, 1fr) 2fr;
+  align-items: start;
+  gap: 3vw;
+  height: calc(var(--frame) + 8svh + var(--story-pin, 0px));
+  padding: 0 3vw;
+}
+
+.story-zoom__col {
+  position: sticky;
+  top: 8svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 1.5rem;
+  height: var(--frame);
+}
+
+.story-zoom__eyebrow {
+  font-size: 0.85rem !important;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+.story-zoom__col h2 {
+  margin: 0;
+  font-weight: 700;
+  font-size: clamp(4rem, 10vw, 10rem);
+  line-height: 0.85;
+  text-transform: uppercase;
+  color: #236c3c;
+}
+
+.story-zoom__col p {
+  max-width: 30ch;
+  margin: 0;
+  font-family: "Inter", sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+/* Çerçeve: yapışkan; hücreler ve renk blokları JS ile konumlanır */
+.story-zoom__media {
+  position: sticky;
+  top: 8svh;
+  height: var(--frame);
+  overflow: hidden;
+  border-radius: 0.6vw;
+}
+
+.story-zoom__cell,
+.story-zoom__band {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.story-zoom__cell {
+  z-index: 0;
+}
+
+.story-zoom__band {
+  z-index: 1;
+}
+
+.story-zoom__cell img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  will-change: transform;
+}
+
+@media (max-width: 899px) {
+  .story-zoom__section {
+    grid-template-columns: 1fr;
+  }
+
+  .story-zoom__col {
+    position: static;
+    height: auto;
+  }
+}

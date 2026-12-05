@@ -1,0 +1,65 @@
+.stamp-space {
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 50%, transparent 0 60%, rgb(24 34 32 / 0.06)),
+    var(--floor);
+  color: #182220;
+  font-family: "Inter", sans-serif;
+  user-select: none;
+}
+
+.stamp-space__stage {
+  position: absolute;
+  inset: 0;
+}
+
+.stamp-space__gl {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+
+.stamp-space__hud {
+  position: absolute;
+  left: 1.5rem;
+  bottom: 1.25rem;
+  pointer-events: none;
+}
+
+.stamp-space__hud h1 {
+  margin: 0;
+  font-family: "Phudu", "Inter", sans-serif;
+  font-weight: 700;
+  font-size: 2rem;
+  line-height: 1;
+  text-transform: uppercase;
+  color: #1d4a2b;
+}
+
+.stamp-space__hud p {
+  margin: 0.35rem 0 0;
+  font-size: 0.8rem;
+  opacity: 0.65;
+}
+
+.stamp-space__lb {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  cursor: zoom-out;
+}
+
+.stamp-space__lb[hidden] {
+  display: none;
+}
+
+.stamp-space__frame {
+  transform-origin: 0 0;
+  filter: drop-shadow(0 10px 40px rgb(0 0 0 / 0.18));
+}

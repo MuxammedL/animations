@@ -1,0 +1,429 @@
+/* ---------------------------------------------------------------- demo sayfa */
+.grid-menu-demo {
+  --bar: 64px;
+  --lime: #c4ff6b;
+
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+  background: #f4f3eb;
+  color: #182220;
+  font-family: "Phudu", "Inter", sans-serif;
+}
+
+.grid-menu-demo__bar {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--bar);
+  padding: 0 1.5rem;
+  color: #182220;
+  transition: color 0.4s ease;
+}
+
+.grid-menu-demo:has(.grid-menu.is-open) .grid-menu-demo__bar {
+  color: #f4f3eb;
+}
+
+.grid-menu-demo__logo {
+  font-weight: 700;
+  font-size: 1.4rem;
+}
+
+/* 4 nokta buton; açıkken noktalar ✕'e döner */
+.grid-menu-demo__btn {
+  position: relative;
+  display: grid;
+  grid-template: repeat(2, 6px) / auto repeat(2, 6px);
+  align-items: center;
+  gap: 4px;
+  padding: 0.5rem 0;
+  color: inherit;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.grid-menu-demo__btn span {
+  grid-row: 1 / span 2;
+  margin-right: 0.6rem;
+}
+
+.grid-menu-demo__btn i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  transition: transform 0.4s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.grid-menu-demo__btn.is-open i:nth-of-type(1) { transform: translate(5px, 5px); }
+.grid-menu-demo__btn.is-open i:nth-of-type(2) { transform: translate(-5px, 5px); }
+.grid-menu-demo__btn.is-open i:nth-of-type(3) { transform: translate(5px, -5px); }
+.grid-menu-demo__btn.is-open i:nth-of-type(4) { transform: translate(-5px, -5px); }
+
+.grid-menu-demo__page {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 1.5rem;
+  height: 100%;
+  padding: 0 1.5rem 3rem;
+}
+
+.grid-menu-demo__page h1 {
+  margin: 0;
+  font-weight: 700;
+  font-size: clamp(4rem, 13vw, 13rem);
+  line-height: 0.82;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: #236c3c;
+}
+
+.grid-menu-demo__page p {
+  max-width: 38ch;
+  margin: 0;
+  font-family: "Inter", sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+/* ---------------------------------------------------------------- menü */
+.grid-menu {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  background: #000;
+  color: #f4f3eb;
+  container-type: inline-size;
+  clip-path: inset(0 0 100% 0);
+  visibility: hidden;
+  transition: clip-path 0.65s cubic-bezier(0.76, 0, 0.24, 1), visibility 0s 0.7s;
+}
+
+.grid-menu.is-open {
+  clip-path: inset(0 0 0 0);
+  visibility: visible;
+  transition: clip-path 0.65s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.grid-menu a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.grid-menu__grid {
+  --u: calc(100cqw / 1920);
+
+  position: absolute;
+  left: calc(24 * var(--u));
+  right: calc(24 * var(--u));
+  top: var(--bar);
+  bottom: 0;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: repeat(6, 1fr);
+}
+
+/* ızgara çizgileri: açılışta her hücre soldan çizilir (çapraz gecikme --ld) */
+@property --la {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+.grid-menu__lines {
+  border-left: 1px solid transparent;
+  border-top: 1px solid transparent;
+  pointer-events: none;
+  transition: border-color 0.3s ease;
+}
+
+.grid-menu.is-open .grid-menu__lines {
+  border-color: rgb(233 226 200 / 0.05);
+  transition: border-color 0.6s ease 0.25s;
+}
+
+.grid-menu__lines i {
+  --la: 0;
+
+  border-right: 1px solid rgb(233 226 200 / 0.05);
+  border-bottom: 1px solid rgb(233 226 200 / 0.05);
+  background-color: rgb(28 28 28 / var(--la));
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.3s ease, --la var(--lt, 0s) linear;
+}
+
+.grid-menu.is-open .grid-menu__lines i {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 0.9s cubic-bezier(0.65, 0, 0.35, 1) var(--ld, 0.2s), --la var(--lt, 0s) linear;
+}
+
+/* üye hücresi: renk treni + portre (son vagon). .is-on JS ile, tam oynar ve tersine döner */
+.grid-menu__member {
+  position: relative;
+  overflow: hidden;
+  margin: 1px 0 0 1px;
+}
+
+.grid-menu__fx {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0s linear 0.9s;
+}
+
+.grid-menu__fx > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: translateY(var(--y0));
+  transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1), scale 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.grid-menu__fx > i:nth-child(1) { background: #68f12b; --y0: 100%; --y1: -70%; }
+.grid-menu__fx > i:nth-child(2) { background: #f4f3eb; --y0: 114%; --y1: -56%; }
+.grid-menu__fx > i:nth-child(3) { background: #236c3c; --y0: 128%; --y1: -42%; }
+.grid-menu__fx > i:nth-child(4) { background: #c4ff6b; --y0: 142%; --y1: -28%; }
+.grid-menu__fx > i:nth-child(5) { background: #182220; --y0: 156%; --y1: -14%; }
+
+.grid-menu__fx img {
+  object-fit: cover;
+  scale: 1.12;
+  --y0: 170%;
+  --y1: 0%;
+}
+
+.grid-menu__member.is-on .grid-menu__fx {
+  opacity: 1;
+  transition: opacity 0s;
+}
+
+.grid-menu__member.is-on .grid-menu__fx > * {
+  transform: translateY(var(--y1));
+  scale: 1;
+  transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.15s, scale 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.5s;
+}
+
+/* boş hücre: tren geçer ve üstten çıkar, hiçbir renk kalmaz */
+.grid-menu__member--empty .grid-menu__fx > i {
+  --y1: calc(var(--y0) - 280%);
+}
+
+.grid-menu__member > span {
+  position: absolute;
+  left: calc(20 * var(--u));
+  bottom: calc(20 * var(--u));
+  color: #838b89;
+  font-weight: 600;
+  font-size: 0.875rem;
+  line-height: 0.9;
+  white-space: nowrap;
+  transition: opacity 0.35s ease 0.65s;
+}
+
+.grid-menu__member.is-on > span {
+  opacity: 0;
+  transition: opacity 0.1s ease;
+}
+
+.grid-menu__num {
+  align-self: start;
+  padding: calc(15 * var(--u)) calc(16 * var(--u));
+  color: #fff;
+  font-weight: 600;
+  font-size: 1.25rem;
+  line-height: 0.9;
+}
+
+/* büyük linkler */
+.grid-menu__big,
+.grid-menu__contact {
+  position: relative;
+  margin: 1px 0 0 1px;
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.grid-menu__big {
+  display: flex;
+  align-items: center;
+  padding: 0 calc(20 * var(--u));
+  white-space: nowrap;
+  line-height: 0.82;
+  font-size: min(6rem, calc(96 * var(--u)), calc((100svh - var(--bar)) * 0.096));
+}
+
+.grid-menu__contact {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: calc(14 * var(--u)) calc(14 * var(--u)) calc(16 * var(--u));
+}
+
+.grid-menu__contact .grid-menu__num {
+  position: relative;
+  padding: 0;
+  color: inherit;
+}
+
+.grid-menu__huge {
+  position: relative;
+  font-size: min(6.67rem, calc(106.7 * var(--u)), calc((100svh - var(--bar)) * 0.1067));
+  line-height: 0.8;
+}
+
+.grid-menu__big::before,
+.grid-menu__contact::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--lime);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.grid-menu__big:hover::before,
+.grid-menu__contact:hover::before {
+  transform: none;
+}
+
+.grid-menu__bt {
+  position: relative;
+}
+
+/* siyah mürekkep katmanı: lime süpürmeyle aynı ritimde soldan açılır */
+.grid-menu__ink {
+  position: absolute;
+  inset: 0;
+  display: inherit;
+  flex-direction: inherit;
+  align-items: inherit;
+  justify-content: inherit;
+  padding: inherit;
+  color: #000;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+  pointer-events: none;
+}
+
+.grid-menu__big:hover .grid-menu__ink,
+.grid-menu__contact:hover .grid-menu__ink {
+  clip-path: inset(0 0 0 0);
+}
+
+.grid-menu__ln,
+.grid-menu__ln > i {
+  display: block;
+  font-style: normal;
+}
+
+/* başlık satırları maskeden yükselir: açılışta ve hover'da */
+.grid-menu__ln {
+  clip-path: inset(0 -10% 100% -10%);
+  translate: 0 60%;
+  transition: clip-path 0.35s ease, translate 0.35s ease;
+}
+
+.grid-menu.is-open .grid-menu__ln {
+  clip-path: inset(-40% -10% -40% -10%);
+  translate: 0 0;
+  transition: clip-path 1.1s cubic-bezier(0.16, 1, 0.3, 1), translate 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--d, 0.35s) + var(--l) * 0.1s);
+}
+
+.grid-menu.is-open .grid-menu__big:hover .grid-menu__ln > i,
+.grid-menu.is-open .grid-menu__contact:hover .grid-menu__ln > i {
+  animation: grid-menu-ln 0.7s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--l) * 0.07s) both;
+}
+
+@keyframes grid-menu-ln {
+  from { clip-path: inset(0 -10% 100% -10%); translate: 0 60%; }
+  to { clip-path: inset(-40% -10% -40% -10%); translate: 0 0; }
+}
+
+/* nokta ikonu */
+.grid-menu__arr {
+  display: block;
+  width: calc(20 * var(--u));
+  height: calc(20 * var(--u));
+  min-width: 14px;
+  min-height: 14px;
+  overflow: visible;
+}
+
+.grid-menu__arr circle {
+  transform: translate(var(--dx), var(--dy));
+  transition: transform 0.4s cubic-bezier(0.3, 1.3, 0.5, 1) calc(var(--i) * 25ms);
+}
+
+.grid-menu__social:hover .grid-menu__arr circle {
+  transform: none;
+}
+
+.grid-menu__big .grid-menu__arr,
+.grid-menu__contact .grid-menu__arr {
+  position: absolute;
+  top: calc(18 * var(--u));
+  right: calc(18 * var(--u));
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.grid-menu__big:hover .grid-menu__arr,
+.grid-menu__contact:hover .grid-menu__arr {
+  opacity: 1;
+  transition: opacity 0.3s ease 0.2s;
+}
+
+.grid-menu__social {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: calc(26 * var(--u)) calc(16 * var(--u)) calc(20 * var(--u));
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 0.9;
+  transition: color 0.25s;
+}
+
+.grid-menu__social:hover {
+  color: var(--lime);
+}
+
+.grid-menu__credit {
+  display: flex;
+  align-items: flex-end;
+  margin: 0;
+  padding: calc(26 * var(--u)) calc(16 * var(--u)) calc(20 * var(--u));
+  font-family: ui-monospace, monospace;
+  font-size: 0.8rem;
+  color: rgb(255 255 255 / 0.3);
+}
+
+/* içerik perde açılırken arkadan gelir */
+.grid-menu__items > * {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.45s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.grid-menu.is-open .grid-menu__items > * {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.3s;
+}
+
+.grid-menu__items > .grid-menu__big,
+.grid-menu__items > .grid-menu__contact {
+  opacity: 1;
+  transform: none;
+}

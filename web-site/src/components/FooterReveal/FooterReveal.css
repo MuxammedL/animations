@@ -1,0 +1,284 @@
+.footer-reveal {
+  --page: #f0f4f1;
+  --ink: #1a1a1a;
+
+  font-family: "Inter", sans-serif;
+  color: var(--ink);
+  background: var(--page);
+}
+
+.footer-reveal__section {
+  position: relative;
+  z-index: 1; /* footer'ın üstünde: footer bunların arkasından çıkar */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100svh;
+  padding: 0 clamp(1.5rem, 6vw, 6rem);
+  background: var(--page);
+}
+
+.footer-reveal__eyebrow {
+  margin: 0 0 1rem;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+.footer-reveal__section h1 {
+  margin: 0;
+  font-weight: 400;
+  font-size: clamp(2.8rem, 7vw, 7rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+.footer-reveal__section--image img {
+  width: 100%;
+  height: 80svh;
+  object-fit: cover;
+  border-radius: 1.4vw;
+}
+
+.footer-reveal__section--last {
+  min-height: 60svh;
+  border-radius: 0 0 1.4vw 1.4vw;
+}
+
+.footer-reveal__section h2 {
+  margin: 0;
+  max-width: 14ch;
+  font-weight: 450;
+  font-size: clamp(2rem, 4.5vw, 4.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+/* Footer: koyu Silk arka plan, içerik yPercent ile kayar */
+.footer-reveal__footer {
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+  background: #09050c;
+  color: var(--page);
+}
+
+.footer-reveal__silk {
+  position: absolute;
+  inset: 0;
+}
+
+.footer-reveal__inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+  grid-template-rows: auto auto 1fr;
+  column-gap: 1.4vw;
+  height: 100%;
+  padding: 0 3vw;
+}
+
+.footer-reveal__col {
+  grid-column: span 4;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.7vw;
+  padding-top: 5.5vw;
+}
+
+.footer-reveal__col h6 {
+  margin: 0 0 0.7vw;
+  font-size: max(0.8rem, 1vw);
+  font-weight: 500;
+}
+
+/* Ok bağlantısı: ok aşağıyı gösterir, -90° ile sağa döndürülmüş */
+.footer-reveal__link {
+  display: flex;
+  align-items: center;
+  gap: 0.5vw;
+  color: inherit;
+  font-size: max(0.9rem, 1.1vw);
+  text-decoration: none;
+}
+
+.footer-reveal__link svg {
+  width: max(0.6rem, 0.75vw);
+  height: max(0.6rem, 0.75vw);
+  fill: currentColor;
+  transform: rotate(-90deg);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.1, 1);
+}
+
+.footer-reveal__link span {
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.1, 1);
+}
+
+.footer-reveal__link:hover svg {
+  transform: translate3d(1vw, 0, 0) rotate(-150deg);
+}
+
+.footer-reveal__link:hover span {
+  transform: translate3d(0.6vw, 0, 0);
+}
+
+.footer-reveal__email {
+  grid-column: 9 / 17;
+  padding-top: 5.5vw;
+}
+
+.footer-reveal__email h4 {
+  margin: 0 0 0.5vw;
+  font-weight: 450;
+  font-size: clamp(1.2rem, 2.5vw, 2.6rem);
+}
+
+/* Dalgalı alt çizgi: 3 kat genişlikte bir yol, üzerine gelince sola kayar */
+.footer-reveal__email a {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.6vw;
+  color: inherit;
+  font-size: clamp(1.2rem, 2.5vw, 2.6rem);
+  line-height: 1.5;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.footer-reveal__email svg {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 1.2vw;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+  transition: transform 0.7s cubic-bezier(0, 0.25, 0.5, 1);
+}
+
+.footer-reveal__email a:hover svg {
+  transform: translate3d(-65.5%, 0, 0);
+}
+
+.footer-reveal__meta {
+  grid-column: 1 / 17;
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-top: 4vw;
+  font-size: max(0.75rem, 0.85vw);
+}
+
+.footer-reveal__meta p {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5vw;
+  margin: 0;
+}
+
+.footer-reveal__meta p:last-child {
+  text-align: right;
+}
+
+.footer-reveal__meta span {
+  opacity: 0.6;
+  font-variant-numeric: tabular-nums;
+}
+
+.footer-reveal__word {
+  grid-column: 1 / 13;
+  align-self: end;
+  font-weight: 700;
+  font-size: 13vw;
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  transform: translate(-0.3vw, 1.5vw);
+}
+
+/* Yukarı çık: beyaz daire, imleç noktasından büyüyen dolgu */
+.footer-reveal__top {
+  position: relative;
+  grid-column: 13 / 17;
+  align-self: end;
+  justify-self: end;
+  width: max(3rem, 4vw);
+  height: max(3rem, 4vw);
+  margin-bottom: 3vw;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--page);
+  cursor: pointer;
+}
+
+.footer-reveal__top svg {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 38%;
+  height: 38%;
+  margin: auto;
+  fill: var(--ink);
+  transform: rotate(180deg);
+}
+
+.footer-reveal__ball {
+  position: absolute;
+  z-index: 1;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: #b9a7ff;
+  transform: translate(-50%, -50%);
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.1, 1), height 0.6s cubic-bezier(0.4, 0, 0.1, 1);
+}
+
+.footer-reveal__top:hover .footer-reveal__ball {
+  width: 25vw;
+  height: 25vw;
+}
+
+/* Scrollbar: ince çubuk, difference ile her zeminde görünür */
+.footer-reveal__scrollbar {
+  position: fixed;
+  top: 10svh;
+  right: 1vw;
+  z-index: 50;
+  width: max(3px, 0.25vw);
+  height: 80svh;
+  border-radius: 0.15vw;
+  background: rgb(240 244 241 / 0.1);
+  mix-blend-mode: difference;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.footer-reveal__scrollbar > div {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 6svh;
+  border-radius: inherit;
+  background: var(--page);
+}
+
+@media (max-width: 812px) {
+  .footer-reveal__col {
+    grid-column: span 8;
+  }
+
+  .footer-reveal__email {
+    grid-column: 1 / 17;
+  }
+
+  .footer-reveal__meta {
+    flex-direction: column;
+  }
+
+  .footer-reveal__meta p:last-child {
+    text-align: left;
+  }
+}

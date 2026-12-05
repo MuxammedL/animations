@@ -45,6 +45,18 @@ function App() {
       <Sidebar slug={tutorial ? slug : ""} />
       {/* key: sayfa değişince bileşen yeniden kurulur (efektler temizlenir) */}
       <div key={slug}>{content}</div>
+      {Impl && tutorial?.source && (
+        // Referans: demo sayfasının sağ alt köşesinde küçük etiket
+        <a
+          href={tutorial.source.url}
+          target="_blank"
+          rel="noreferrer"
+          className={`fixed right-3 bottom-3 z-[60] rounded-full bg-black/70 px-3 py-1 text-[11px] text-white/80 backdrop-blur transition hover:text-white ${tutorial.source.url ? "" : "pointer-events-none"}`}
+        >
+          Ref: {tutorial.source.name}
+          {tutorial.source.url && " ↗"}
+        </a>
+      )}
     </div>
   );
 }

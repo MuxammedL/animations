@@ -1,0 +1,41 @@
+.silk-lines {
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+  background: #09050c;
+  color: #f0f4f1;
+  font-family: "Inter", sans-serif;
+}
+
+.silk-lines__canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.silk-lines__canvas canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* yazılar imleci engellemesin: dalgalar her yerde fareye tepki versin */
+.silk-lines__content {
+  position: absolute;
+  left: clamp(1.5rem, 5vw, 5rem);
+  bottom: clamp(2rem, 8vh, 6rem);
+  pointer-events: none;
+}
+
+.silk-lines__content h1 {
+  margin: 0;
+  font-weight: 400;
+  font-size: clamp(2.5rem, 5.5vw, 5.5rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.silk-lines__content p {
+  margin: 1.25rem 0 0;
+  font-size: 0.85rem;
+  opacity: 0.6;
+}

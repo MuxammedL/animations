@@ -1,0 +1,48 @@
+.scatter-words {
+  background: #f0f4f1;
+  color: #1a1a1a;
+  font-family: "Inter", sans-serif;
+  overflow-x: clip;
+}
+
+.scatter-words__space {
+  height: 70svh;
+  display: grid;
+  place-items: center;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  opacity: 0.5;
+}
+
+/* Uzun bölüm: metin sticky kalırken scroll ilerlemesi kelimeleri yerine getirir */
+.scatter-words__section {
+  position: relative;
+  height: 300svh;
+}
+
+.scatter-words__sticky {
+  position: sticky;
+  top: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100svh;
+  padding: 0 1.5rem;
+  text-align: center;
+}
+
+/* perspektif: kelimelerin z / rotationX dönüşümleri 3D görünsün */
+.scatter-words__text {
+  width: min(63%, 60rem);
+  perspective: 1000px;
+  font-weight: 450;
+  font-size: clamp(1.75rem, 3.8vw, 4rem);
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 812px) {
+  .scatter-words__text {
+    width: 100%;
+  }
+}

@@ -1,0 +1,91 @@
+.mascot-cursor {
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+  background: #f4f3eb;
+  color: #182220;
+  font-family: "Phudu", "Inter", sans-serif;
+}
+
+/* Figma oku: sayfadaki tüm cursor: pointer'ları ezer; yazı alanları I imleci kalır */
+.mascot-cursor,
+.mascot-cursor * {
+  cursor: var(--arrow-cursor) !important;
+}
+
+.mascot-cursor :is(textarea, input:not([type="range"], [type="checkbox"], [type="radio"], [type="button"], [type="submit"])) {
+  cursor: text !important;
+}
+
+.mascot-cursor__content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  padding: 0 clamp(1.5rem, 6vw, 6rem);
+}
+
+.mascot-cursor__content > p {
+  margin: 0 0 1rem;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+.mascot-cursor h1 {
+  margin: 0;
+  font-weight: 600;
+  font-size: clamp(3rem, 7.5vw, 7.5rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.mascot-cursor h1 b {
+  color: #236c3c;
+}
+
+.mascot-cursor__links {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+
+.mascot-cursor__links a,
+.mascot-cursor__links button {
+  padding: 0.9rem 1.6rem;
+  border-radius: 99px;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.mascot-cursor__links a {
+  background: #68f12b;
+  color: #102a19;
+}
+
+.mascot-cursor__links button {
+  border: 2px solid #182220;
+  background: none;
+  color: inherit;
+}
+
+/* Karakter: fixed, imleç koordinatlarıyla (clientX / clientY) konumlanır */
+.mascot-cursor__mascot {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 70;
+  height: auto;
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+  transition: opacity 0.25s ease;
+  will-change: transform;
+}
+
+.mascot-cursor__mascot.is-on {
+  opacity: 1;
+}

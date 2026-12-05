@@ -1,0 +1,60 @@
+.fluid-cursor {
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+  background: #f0f4f1;
+  color: #1a1a1a;
+  font-family: "Inter", sans-serif;
+}
+
+.fluid-cursor__content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  padding: 0 clamp(1.5rem, 6vw, 6rem);
+}
+
+.fluid-cursor__eyebrow {
+  margin: 0 0 1rem;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+.fluid-cursor h1 {
+  margin: 0;
+  font-weight: 400;
+  font-size: clamp(3rem, 8vw, 8rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+/* koyu blok: farkın (difference) koyu zeminde de çalıştığını gösterir */
+.fluid-cursor__dark {
+  position: absolute;
+  right: clamp(1.5rem, 6vw, 6rem);
+  bottom: clamp(1.5rem, 8vh, 5rem);
+  width: min(26rem, 40%);
+  padding: 2rem;
+  border-radius: 1rem;
+  background: #1a1a1a;
+  color: #f0f4f1;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.fluid-cursor__dark p {
+  margin: 0;
+}
+
+/* Akışkan katmanı: siyah zemin + difference = siyah yerler sayfayı değiştirmez */
+.fluid-cursor__canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: black;
+  mix-blend-mode: difference;
+}

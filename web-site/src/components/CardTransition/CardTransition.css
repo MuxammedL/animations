@@ -1,0 +1,143 @@
+.card-transition {
+  --page: #f0f4f1;
+  --ink: #1a1a1a;
+
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+  background: #09050c;
+  color: var(--ink);
+  font-family: "Inter", sans-serif;
+}
+
+.card-transition__bg {
+  position: absolute;
+  inset: 0;
+}
+
+/* Sayfa ve yükleyici: tam ekran katmanlar, geçişte karta dönüşür */
+.card-transition__page,
+.card-transition__loader {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--page);
+  outline: 2px solid rgb(240 244 241 / 0);
+  will-change: transform;
+}
+
+.card-transition__page {
+  z-index: 1;
+}
+
+.card-transition__loader {
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  font-size: clamp(1.8rem, 3.8vw, 4rem);
+  font-weight: 450;
+  letter-spacing: -0.02em;
+}
+
+.card-transition__header {
+  position: absolute;
+  top: 2vw;
+  left: 3vw;
+  right: 3vw;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: clamp(1rem, 1.6vw, 1.5rem);
+}
+
+.card-transition__header nav {
+  display: flex;
+  gap: 0.4rem;
+  padding: 0.3rem;
+  border-radius: 99px;
+  background: var(--ink);
+}
+
+.card-transition__header button {
+  height: 2.2rem;
+  padding: 0 1rem;
+  border-radius: 99px;
+  color: var(--page);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s;
+}
+
+.card-transition__header button.is-active {
+  background: var(--page);
+  color: var(--ink);
+}
+
+.card-transition__header button:disabled {
+  cursor: default;
+}
+
+/* Sayfa içerikleri */
+.card-transition h1 {
+  margin: 0;
+  font-weight: 400;
+  font-size: clamp(2.5rem, 6vw, 6.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+.card-transition__home,
+.card-transition__about,
+.card-transition__work {
+  display: flex;
+  flex-direction: column;
+  gap: 2vw;
+  height: 100%;
+  padding: 7vw 3vw 3vw;
+}
+
+.card-transition__home img,
+.card-transition__about img {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 1.4vw;
+}
+
+.card-transition__about p {
+  max-width: 48ch;
+  margin: 0;
+  font-size: clamp(1rem, 1.4vw, 1.4rem);
+  line-height: 1.4;
+}
+
+.card-transition__work > div {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.4vw;
+}
+
+.card-transition__work figure {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-height: 0;
+  margin: 0;
+}
+
+.card-transition__work img {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 1vw;
+}
+
+.card-transition__work figcaption {
+  font-size: 0.85rem;
+}
