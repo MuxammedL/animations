@@ -1,0 +1,99 @@
+.scroll-steps {
+  background: #f4f3eb;
+  color: #182220;
+  font-family: "Phudu", sans-serif;
+  text-transform: uppercase;
+}
+
+.scroll-steps__space {
+  height: 70svh;
+  display: grid;
+  place-items: center;
+  font-weight: 500;
+  font-size: 0.9rem;
+  opacity: 0.6;
+}
+
+/* Uzun kutu: görsel sticky kalırken kat ettiği yol adımlara bölünür */
+.scroll-steps__box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1.5rem, 5vw, 5rem);
+  height: 400svh;
+  padding: 0 clamp(1.5rem, 5vw, 5rem);
+  border-top: 1px solid rgb(24 34 32 / 0.15);
+  border-bottom: 1px solid rgb(24 34 32 / 0.15);
+}
+
+.scroll-steps__list {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  padding: 10svh 0;
+}
+
+.scroll-steps__list h2 {
+  margin: 0;
+  font-weight: 600;
+  font-size: clamp(2.5rem, 5vw, 5rem);
+  line-height: 0.85;
+  letter-spacing: -0.03em;
+}
+
+.scroll-steps__event {
+  display: flex;
+  gap: 1.5rem;
+  font-weight: 600;
+  font-size: clamp(1.5rem, 3vw, 2.75rem);
+  line-height: 1;
+  opacity: 0.2;
+  transition: opacity 0.4s;
+}
+
+.scroll-steps__event.is-active {
+  opacity: 1;
+}
+
+.scroll-steps__stick {
+  position: sticky;
+  top: 10svh;
+}
+
+.scroll-steps__media {
+  position: relative;
+  aspect-ratio: 1;
+  max-height: 72svh;
+  overflow: hidden;
+  background: #182220;
+}
+
+.scroll-steps__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+}
+
+.scroll-steps__media img.is-on {
+  opacity: 1;
+}
+
+.scroll-steps__caption {
+  display: flex;
+  justify-content: space-between;
+  margin: 1rem 0 0;
+  font-weight: 500;
+  font-size: 0.875rem;
+}
+
+@media (max-width: 700px) {
+  .scroll-steps__box {
+    grid-template-columns: 1fr;
+  }
+
+  .scroll-steps__list {
+    display: none;
+  }
+}

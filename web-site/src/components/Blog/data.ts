@@ -9,6 +9,13 @@ export type Tutorial = {
 };
 
 export const tutorials: Tutorial[] = [
+  { slug: "hand-sign", title: "Hand Sign", description: "A script signature writes itself stroke by stroke, with a pen mask running along each letter outline.", category: "Misc", date: "Dec 05, 2026", isNew: true, hue: 15 },
+  { slug: "scroll-steps", title: "Scroll Steps", description: "A sticky image switches at each scroll step with a shape train, and the caption decodes.", category: "Scroll", date: "Dec 05, 2026", isNew: true, hue: 140 },
+  { slug: "shape-reveal", title: "Shape Reveal", description: "A train of dithered color blocks flies across the card and the next image arrives as the last car.", category: "Misc", date: "Dec 05, 2026", isNew: true, hue: 85 },
+  { slug: "image-parallax", title: "Image Parallax", description: "Images drift inside fixed frames as you scroll, or move as a whole, each with its own speed.", category: "Scroll", date: "Dec 05, 2026", isNew: true, hue: 55 },
+  { slug: "title-fill", title: "Title Fill", description: "A big paragraph fills in line by line as you scroll, with a green dithered edge.", category: "Scroll", date: "Dec 05, 2026", isNew: true, hue: 95 },
+  { slug: "scroll-tilt", title: "Scroll Tilt", description: "Big headings tilt with scroll speed and spring back, with six spring presets.", category: "Scroll", date: "Dec 05, 2026", isNew: true, hue: 160 },
+  { slug: "scramble-text", title: "Scramble Text", description: "Letters turn into code symbols and decode left to right on hover, with a sliding underline.", category: "Mouse", date: "Dec 05, 2026", isNew: true, hue: 120 },
   { slug: "arc-cards", title: "Arc Cards", description: "Image cards roll along a big arc as you scroll, and the first one grows to fill the screen.", category: "Scroll", date: "Dec 04, 2026", isNew: true, hue: 200 },
   { slug: "paper-reveal", title: "Paper Reveal", description: "A folded letter in three.js that opens toward you in two steps as you scroll, with GLSL creases and grain.", category: "3D", date: "Dec 04, 2026", isNew: true, hue: 35 },
   { slug: "sticky-cards", title: "Sticky Cards", description: "A pinned section where cards swing in from the sides and stack into a deck as you scroll.", category: "Scroll", date: "Dec 04, 2026", isNew: true, hue: 75 },
@@ -47,3 +54,8 @@ export const groups = categories
   .filter((c) => c !== "All")
   .map((c) => ({ name: c, items: tutorials.filter((t) => t.category === c) }))
   .filter((g) => g.items.length);
+
+// En son eklenen grup (en yeni tarih): sidebar'da "New" rozeti alır.
+// Yeni animasyonlar daha yeni bir tarihle eklenince rozet kendiliğinden onlara geçer.
+const latestTime = Math.max(...tutorials.map((t) => Date.parse(t.date)));
+export const isLatest = (t: Tutorial) => Date.parse(t.date) === latestTime;

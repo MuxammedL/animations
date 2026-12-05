@@ -1,0 +1,77 @@
+.scroll-tilt {
+  background: #f4f3eb;
+  color: #182220;
+  font-family: "Phudu", sans-serif;
+  text-transform: uppercase;
+  overflow-x: clip;
+}
+
+.scroll-tilt__presets {
+  position: fixed;
+  z-index: 10;
+  bottom: 1.5rem;
+  left: calc(var(--sidebar-w) + (100vw - var(--sidebar-w)) / 2);
+  translate: -50% 0;
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.3rem;
+  border-radius: 999px;
+  background: #182220;
+}
+
+.scroll-tilt__presets button {
+  padding: 0.45rem 0.9rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #f4f3eb;
+  font: 500 0.75rem/1 "Phudu", sans-serif;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.scroll-tilt__presets button.is-active {
+  background: #68f12b;
+  color: #102a19;
+}
+
+.scroll-tilt__intro {
+  height: 70svh;
+  display: grid;
+  place-items: center;
+  font-weight: 500;
+  font-size: 0.9rem;
+  opacity: 0.6;
+}
+
+.scroll-tilt__block {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  padding: 4rem 1.5rem;
+  border-top: 1px solid rgb(24 34 32 / 0.15);
+}
+
+.scroll-tilt__label {
+  font-weight: 500;
+  font-size: 0.85rem;
+}
+
+.scroll-tilt__title {
+  position: relative; /* satırların offsetLeft/Top'u bu kutuya göre ölçülsün */
+  font-weight: 600;
+  font-size: clamp(3.5rem, 10vw, 9rem);
+  line-height: 0.82;
+  letter-spacing: -0.03em;
+  text-align: center;
+}
+
+/* Satır, yazı genişliğinde (ortalı) kalsın: sol / sağ dönme noktası yazının kenarı olsun */
+.scroll-tilt__title > div {
+  width: fit-content;
+  margin-inline: auto;
+  will-change: transform;
+}

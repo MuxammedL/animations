@@ -1,0 +1,75 @@
+.shape-reveal {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  padding: 2rem;
+  background: #f4f3eb;
+  color: #182220;
+  font-family: "Phudu", sans-serif;
+  text-transform: uppercase;
+}
+
+.shape-reveal__card {
+  margin: 0;
+  width: min(80vw, 360px);
+}
+
+.shape-reveal__media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  cursor: pointer;
+  background: #182220;
+}
+
+.shape-reveal__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+}
+
+.shape-reveal__media img.is-on {
+  opacity: 1;
+}
+
+.shape-reveal__card figcaption {
+  display: flex;
+  gap: 1rem;
+  height: 3rem;
+  align-items: center;
+  padding: 0 1.25rem;
+  background: #236c3c;
+  color: #e9e2c8;
+  font-weight: 500;
+  font-size: 0.875rem;
+}
+
+.shape-reveal__controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.shape-reveal__controls button {
+  padding: 0.6rem 1rem;
+  border: 1px solid #182220;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: 500 0.75rem/1 "Phudu", sans-serif;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.shape-reveal__controls button.is-active,
+.shape-reveal__controls button:first-child {
+  background: #182220;
+  color: #f4f3eb;
+}

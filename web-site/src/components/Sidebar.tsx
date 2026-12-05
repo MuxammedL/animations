@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { groups, tutorials, type Tutorial } from "./Blog/data";
+import { groups, isLatest, tutorials, type Tutorial } from "./Blog/data";
 import { LOGO_PATHS, LOGO_VIEWBOX } from "./LandingReveal/logoPaths";
 import { isImplemented } from "../registry";
 import { toggleFavorite, useFavorites } from "../favorites";
@@ -84,6 +84,11 @@ function Item({
           {item.title}
           {subtitle && <span className="ml-1.5 text-xs text-neutral-500">{subtitle}</span>}
         </span>
+        {isLatest(item) && (
+          <span className="mr-1 ml-2 shrink-0 rounded-full bg-blue-500 px-1.5 py-px text-[10px] leading-4 font-semibold text-white uppercase">
+            New
+          </span>
+        )}
       </a>
       <button
         onClick={() => toggleFavorite(item.slug)}

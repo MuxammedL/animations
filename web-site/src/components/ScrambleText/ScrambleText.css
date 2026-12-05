@@ -1,0 +1,67 @@
+.scramble-text {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 3rem;
+  padding: 2rem;
+  background: #f4f3eb;
+  color: #182220;
+  font-family: "Phudu", sans-serif;
+  text-transform: uppercase;
+}
+
+.scramble-text__nav {
+  position: absolute;
+  top: 2rem;
+  left: 2rem;
+  right: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  font-weight: 500;
+  font-size: 0.95rem;
+  letter-spacing: -0.02em;
+}
+
+.scramble-text__nav a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.scramble-text__title {
+  margin: 0;
+  font-weight: 600;
+  font-size: clamp(3.5rem, 11vw, 10rem);
+  line-height: 0.85;
+  letter-spacing: -0.03em;
+  text-align: center;
+}
+
+.scramble-text__hint {
+  margin: 0;
+  font-weight: 500;
+  font-size: 0.875rem;
+  opacity: 0.6;
+}
+
+/* Alt çizgi: hover'da soldan sağa uzar, çıkınca sağa doğru geri çekilir.
+   inline-block sabit: animasyon sırasında display değişirse çizgi aşağı zıplar. */
+.scramble-text [data-scramble] {
+  display: inline-block;
+  padding-bottom: 2px;
+  background: linear-gradient(currentColor, currentColor) right 100% / 0% 1px no-repeat;
+  transition: background-size 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.scramble-text [data-scramble]:hover {
+  background-size: 100% 1px;
+  background-position: left 100%;
+}
+
+.scramble-text__title [data-scramble]:hover {
+  background-size: 100% 4px;
+}

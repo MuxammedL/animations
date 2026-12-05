@@ -17,6 +17,13 @@ import TextWeightHover from "./components/TextWeightHover/TextWeightHover";
 import StickyCards from "./components/StickyCards/StickyCards";
 import PaperReveal from "./components/PaperReveal/PaperReveal";
 import ArcCards from "./components/ArcCards/ArcCards";
+import ScrambleText from "./components/ScrambleText/ScrambleText";
+import ScrollTilt from "./components/ScrollTilt/ScrollTilt";
+import TitleFill from "./components/TitleFill/TitleFill";
+import ImageParallax from "./components/ImageParallax/ImageParallax";
+import ShapeReveal from "./components/ShapeReveal/ShapeReveal";
+import ScrollSteps from "./components/ScrollSteps/ScrollSteps";
+import HandSign from "./components/HandSign/HandSign";
 
 // Gerçekten yazılmış animasyonlar. Yenisini yazınca buraya slug ile ekle.
 // Burada olmayan her animasyon sidebar ve blogda kilitli görünür.
@@ -39,6 +46,13 @@ export const implemented: Record<string, ComponentType> = {
   "sticky-cards": StickyCards,
   "paper-reveal": PaperReveal,
   "arc-cards": ArcCards,
+  "scramble-text": ScrambleText,
+  "scroll-tilt": ScrollTilt,
+  "title-fill": TitleFill,
+  "image-parallax": ImageParallax,
+  "shape-reveal": ShapeReveal,
+  "scroll-steps": ScrollSteps,
+  "hand-sign": HandSign,
 };
 
 export const isImplemented = (slug: string) => slug in implemented;

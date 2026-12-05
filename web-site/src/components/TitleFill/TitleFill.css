@@ -1,0 +1,77 @@
+.title-fill {
+  background: #f4f3eb;
+  color: #182220;
+  font-family: "Phudu", sans-serif;
+}
+
+.title-fill__space {
+  height: 80svh;
+  display: grid;
+  place-items: center;
+  font-weight: 500;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+.title-fill__section {
+  min-height: 120svh;
+  display: flex;
+  align-items: center;
+  padding: 4rem clamp(1.5rem, 6vw, 6rem);
+}
+
+.title-fill__section--dark {
+  background: #182220;
+  color: #f4f3eb;
+}
+
+.title-fill__text {
+  margin: 0;
+  max-width: 22ch;
+  font-weight: 600;
+  font-size: clamp(2.5rem, 6.5vw, 6.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+/* Kendi rengi olan satır, boyanınca o renge döner (bu kelimenin satırı yeşil olur) */
+.title-fill__accent {
+  color: #0f6b2a;
+}
+
+/* --- efekt (chande-titlefx.js) --- */
+.tfx-w {
+  display: inline !important;
+}
+
+/* Açık zemin: gerçek yazı siyah, katman lighten ile üstüne biner */
+.tfx-on {
+  color: #000 !important;
+}
+
+/* Koyu zemin: gerçek yazı beyaz, katman darken ile biner */
+.tfx-on.tfx-dark {
+  color: #fff !important;
+}
+
+.tfx-dark .tfx-ln {
+  mix-blend-mode: darken;
+}
+
+.tfx-ln {
+  position: absolute;
+  overflow: hidden;
+  mix-blend-mode: lighten;
+  pointer-events: none;
+}
+
+.tfx-ln > i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  will-change: transform;
+  image-rendering: pixelated;
+}

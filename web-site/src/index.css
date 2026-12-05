@@ -1,6 +1,11 @@
 @import url("https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
 @import "tailwindcss";
 
+/* Phudu: Chande sitesinden taşınan animasyonların fontu (OFL, Google Fonts) */
+@font-face { font-family: "Phudu"; src: url("/fonts/Phudu-Medium-latin.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Phudu"; src: url("/fonts/Phudu-SemiBold-latin.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Phudu"; src: url("/fonts/Phudu-Bold-latin.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
 :root { --sidebar-w: 0px; }
 @media (min-width: 768px) { :root { --sidebar-w: 16rem; } }
 
